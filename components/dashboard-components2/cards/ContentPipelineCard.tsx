@@ -1,0 +1,67 @@
+import { Calendar, Clock, ArrowRight } from "lucide-react";
+
+interface ContentPipelineCardProps {
+  onOpenModal: () => void;
+  onOpenCalendar: () => void;
+}
+
+const ContentPipelineCard = ({ onOpenModal, onOpenCalendar }: ContentPipelineCardProps) => {
+  return (
+    <div className="bg-card border border-border rounded-xl p-5 col-span-1  hover:border-accent transition-colors">
+      <div className="flex items-start justify-between mb-4">
+        <div>
+          <h3 className="text-base font-semibold">Content Pipeline</h3>
+          <p className="text-[11px] text-muted-foreground mt-0.5">Next 7 Days</p>
+        </div>
+        <div className="flex gap-3">
+          <button
+            onClick={onOpenCalendar}
+            className="text-xs text-primary hover:text-primary/80 transition-colors flex items-center gap-1"
+          >
+            📅 Calendar <ArrowRight className="w-3 h-3" />
+          </button>
+          <button
+            onClick={onOpenModal}
+            className="text-xs text-primary hover:text-primary/80 transition-colors flex items-center gap-1"
+          >
+            View All <ArrowRight className="w-3 h-3" />
+          </button>
+        </div>
+      </div>
+
+      <div className="space-y-4">
+        <div className="p-4 bg-accent rounded-lg">
+          <div className="flex items-center gap-3 mb-3">
+            <div className="w-8 h-8 rounded-lg bg-ggreen/20 flex items-center justify-center">
+              <Calendar className="w-4 h-4 text-ggreen" />
+            </div>
+            <div>
+              <div className="text-xl font-semibold">12</div>
+              <div className="text-xs text-muted-foreground">Scheduled Today</div>
+            </div>
+          </div>
+          
+          <div className="h-1 bg-ggray rounded-full overflow-hidden mb-1">
+            <div className="h-full bg-gradient-to-r from-ggreen to-gblue" style={{ width: "65%" }} />
+          </div>
+          
+          <p className="text-[11px] text-muted-foreground">8 executed • 4 remaining</p>
+        </div>
+
+        <div className="p-4 bg-accent rounded-lg">
+          <div className="flex items-center gap-3">
+            <div className="w-8 h-8 rounded-lg bg-[#F59E0B]/20 flex items-center justify-center">
+              <Clock className="w-4 h-4 text-[#F59E0B]" />
+            </div>
+            <div>
+              <div className="text-xl font-semibold">3</div>
+              <div className="text-xs text-muted-foreground">Pending Approval</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default ContentPipelineCard;
