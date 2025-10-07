@@ -61,8 +61,8 @@ const AIInsightsCard = ({ onOpenModal }: AIInsightsCardProps) => {
       <div className="relative">
         <div className="flex items-start justify-between mb-5">
           <div className="flex items-center gap-2">
-            <div className="p-2 rounded-lg bg-gvio/20">
-              <Sparkles className="w-4 h-4 text-gvio" />
+            <div className="p-3 rounded-xl bg-gradient-to-br from-accent/70 to-accent">
+              <Sparkles className="w-5 h-5 " />
             </div>
             <div>
               <h3 className="text-lg font-semibold">AI Insights & Suggestions</h3>

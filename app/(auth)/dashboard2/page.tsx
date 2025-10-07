@@ -67,7 +67,7 @@ const Dashboard = () => {
         </div>
 
         {/* Alert Banner */}
-        <div className="mb-6 p-4 bg-[#F59E0B]/10 border-l-4 border-[#F59E0B] rounded-r-lg flex items-start gap-3 shadow-sm">
+        <div className="mb-6 p-4 bg-[#F59E0B]/10 border  border-[#F59E0B] rounded-lg flex items-start gap-3 shadow-sm">
           <AlertCircle className="w-5 h-5 text-[#F59E0B] flex-shrink-0 mt-0.5" />
           <div className="flex-1">
             <p className="text-sm">
@@ -77,7 +77,7 @@ const Dashboard = () => {
         </div>
         
         {/* First Row - Content Pipeline and Active Tasks */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-6">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4 pb-6">
           <ContentPipelineCard 
             onOpenModal={() => setActiveModal("content-pipeline")} 
             onOpenCalendar={() => setActiveModal("calendar")} 
@@ -86,13 +86,13 @@ const Dashboard = () => {
         </div>
         
         {/* Second Row - Live Metrics and System Health */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-6">
+        <div className="grid grid-cols-1 md:grid-cols-8 gap-4 mb-4 pb-6">
           <LiveMetricsCard onOpenModal={() => setActiveModal("metrics")} />
           <SystemHealthCard onOpenModal={() => setActiveModal("system")} />
         </div>
         
         {/* Third Row - Execution Logs and AI Insights */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-6">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4 pb-6">
           <ExecutionLogsCard onOpenModal={() => setActiveModal("logs")} />
           <AIInsightsCard onOpenModal={() => setActiveModal("insights")} />
         </div>

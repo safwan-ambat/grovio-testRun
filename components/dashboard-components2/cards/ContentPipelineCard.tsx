@@ -32,8 +32,8 @@ const ContentPipelineCard = ({ onOpenModal, onOpenCalendar }: ContentPipelineCar
       <div className="space-y-4">
         <div className="p-4 bg-accent rounded-lg">
           <div className="flex items-center gap-3 mb-3">
-            <div className="w-8 h-8 rounded-lg bg-ggreen/20 flex items-center justify-center">
-              <Calendar className="w-4 h-4 text-ggreen" />
+            <div className="w-8 h-8 rounded-lg bg-ggray flex items-center justify-center">
+              <Calendar className="w-4 h-4" />
             </div>
             <div>
               <div className="text-xl font-semibold">12</div>
@@ -50,8 +50,8 @@ const ContentPipelineCard = ({ onOpenModal, onOpenCalendar }: ContentPipelineCar
 
         <div className="p-4 bg-accent rounded-lg">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg bg-[#F59E0B]/20 flex items-center justify-center">
-              <Clock className="w-4 h-4 text-[#F59E0B]" />
+            <div className="w-8 h-8 rounded-lg bg-ggray flex items-center justify-center">
+              <Clock className="w-4 h-4 " />
             </div>
             <div>
               <div className="text-xl font-semibold">3</div>

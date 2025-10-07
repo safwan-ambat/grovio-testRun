@@ -15,29 +15,29 @@ const ActiveTasksCard = ({ onOpenModal }: ActiveTasksCardProps) => {
     switch (status) {
       case "success":
         return {
-          color: "text-ggreen",
-          bg: "bg-ggreen/20",
+          color: "",
+          bg: "bg-ggray",
           icon: <CheckCircle2 className="w-4 h-4" />,
           dot: "bg-ggreen"
         };
       case "pending":
         return {
-          color: "text-[#F59E0B]",
-          bg: "bg-[#F59E0B]/20",
+          color: "",
+          bg: "bg-ggray",
           icon: <Clock className="w-4 h-4" />,
           dot: "bg-[#F59E0B]"
         };
       case "error":
         return {
-          color: "text-gred",
-          bg: "bg-gred/20",
+          color: "",
+          bg: "bg-ggray",
           icon: <XCircle className="w-4 h-4" />,
           dot: "bg-gred"
         };
       default:
         return {
-          color: "text-gmid",
-          bg: "bg-gmid/20",
+          color: "",
+          bg: "bg-ggray",
           icon: <Clock className="w-4 h-4" />,
           dot: "bg-gmid"
         };
@@ -90,7 +90,7 @@ const ActiveTasksCard = ({ onOpenModal }: ActiveTasksCardProps) => {
       </div>
 
       {/* Quick Stats Bar */}
-      <div className="mt-4 pt-4 border-t border-border flex items-center justify-between text-xs">
+      <div className="mt-4 pt-4 border-t border-border flex items-center  gap-6 text-xs">
         <div className="flex items-center gap-1">
           <div className="w-2 h-2 rounded-full bg-ggreen" />
           <span className="text-muted-foreground">1 completed</span>

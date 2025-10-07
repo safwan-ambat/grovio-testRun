@@ -42,15 +42,27 @@ const ExecutionLogsCard = ({ onOpenModal }: ExecutionLogsCardProps) => {
     }
   };
 
+  const getStatusColor = (status: string) => {
+    switch (status) {
+      case "success":
+        return "text-ggreen";
+      case "failed":
+        return "text-destructive";
+      default:
+        return "text-muted-foreground";
+    }
+  };
+
   return (
-    <div className="bg-card border border-border rounded-xl p-6 hover:border-accent transition-all duration-300 shadow-sm hover:shadow-md">
+    <div className="bg-card border border-border rounded-2xl p-6 shadow-sm hover:shadow-md transition-all duration-300">
+      {/* Header */}
       <div className="flex items-start justify-between mb-5">
         <div className="flex items-center gap-3">
-          <div className="p-2 rounded-lg bg-accent">
+          <div className="p-3 rounded-xl bg-gradient-to-br from-accent/70 to-accent flex items-center justify-center">
             <Activity className="w-5 h-5 text-foreground" />
           </div>
           <div>
-            <h3 className="text-lg font-semibold">Execution Logs</h3>
+            <h3 className="text-lg font-semibold text-foreground">Execution Logs</h3>
             <p className="text-xs text-muted-foreground">Last 24 Hours Activity</p>
           </div>
         </div>
@@ -62,39 +74,36 @@ const ExecutionLogsCard = ({ onOpenModal }: ExecutionLogsCardProps) => {
         </button>
       </div>
 
+      {/* Logs */}
       <div className="space-y-3 max-h-[300px] overflow-y-auto">
-        {logs.map((log, idx) => {
-          return (
-            <div 
-              key={idx} 
-              className="group relative flex items-start gap-4 p-4 bg-accent rounded-lg hover:bg-accent/70 transition-all duration-200 border border-transparent hover:border-border cursor-pointer"
-            >
-              {/* Icon */}
-              <div className="flex-shrink-0 p-2 rounded-lg bg-background border border-border text-muted-foreground group-hover:scale-110 transition-transform">
-                {getLogIcon(log.type)}
-              </div>
-              
-              {/* Content */}
-              <div className="flex-1 min-w-0">
-                <p className="text-sm text-foreground leading-tight mb-2">{log.action}</p>
-                <div className="flex items-center gap-2 text-[11px] text-muted-foreground">
-                  <span>{log.time}</span>
-                  <span>•</span>
-                  <span className="px-2 py-0.5 bg-background border border-border rounded">
-                    {log.channel}
-                  </span>
-                  <span>•</span>
-                  <span>Automated</span>
-                </div>
-              </div>
-
-              {/* Status indicator */}
-              <div className="flex-shrink-0">
-                <CheckCircle2 className="w-4 h-4 text-muted-foreground" />
+        {logs.map((log, idx) => (
+          <div 
+            key={idx} 
+            className="group relative flex items-start gap-4 p-4 bg-accent rounded-xl hover:bg-accent/70 transition-all duration-200 border border-transparent hover:border-border cursor-pointer"
+          >
+            {/* Icon */}
+            <div className="flex-shrink-0 p-2 rounded-lg bg-ggray border border-border text-muted-foreground group-hover:scale-110 transition-transform">
+              {getLogIcon(log.type)}
+            </div>
+            
+            {/* Content */}
+            <div className="flex-1 min-w-0">
+              <p className="text-sm text-foreground leading-tight mb-2">{log.action}</p>
+              <div className="flex items-center gap-2 text-[11px] text-muted-foreground flex-wrap">
+                <span>{log.time}</span>
+                <span>•</span>
+                <span className="px-2 py-0.5 border border-border rounded">{log.channel}</span>
+                <span>•</span>
+                <span>Automated</span>
               </div>
             </div>
-          );
-        })}
+
+            {/* Status */}
+            <div className={`flex-shrink-0 ${getStatusColor(log.status)}`}>
+              <CheckCircle2 className="w-4 h-4" />
+            </div>
+          </div>
+        ))}
       </div>
 
       {/* Stats Footer */}
