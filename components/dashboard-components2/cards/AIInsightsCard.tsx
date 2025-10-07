@@ -1,4 +1,5 @@
 import { ArrowRight, Sparkles, TrendingUp, AlertTriangle, Lightbulb } from "lucide-react";
+import Image from "next/image";
 
 interface AIInsightsCardProps {
   onOpenModal: () => void;
@@ -7,7 +8,8 @@ interface AIInsightsCardProps {
 const AIInsightsCard = ({ onOpenModal }: AIInsightsCardProps) => {
   const insights = [
     { 
-      emoji: "🎯", 
+      iconSrc: "/images/dashboard2/goal.svg", // Replace with your icon path
+      iconAlt: "Target icon",
       icon: <TrendingUp className="w-4 h-4" />,
       title: "Peak Engagement Detected", 
       desc: "Your Discord community is most active between 6-8 PM EST...",
@@ -15,7 +17,8 @@ const AIInsightsCard = ({ onOpenModal }: AIInsightsCardProps) => {
       badge: "Insight"
     },
     { 
-      emoji: "⚠️", 
+      iconSrc: "/images/dashboard2/alert.svg", // Replace with your icon path
+      iconAlt: "Warning icon",
       icon: <AlertTriangle className="w-4 h-4" />,
       title: "Action Required", 
       desc: "Twitter API rate limit reached 92% of quota...",
@@ -23,7 +26,8 @@ const AIInsightsCard = ({ onOpenModal }: AIInsightsCardProps) => {
       badge: "Alert"
     },
     { 
-      emoji: "💡", 
+      iconSrc: "/images/dashboard2/opertunity.svg", // Replace with your icon path
+      iconAlt: "Lightbulb icon",
       icon: <Lightbulb className="w-4 h-4" />,
       title: "Growth Opportunity", 
       desc: "Members who join on weekends have 40% higher retention...",
@@ -86,9 +90,17 @@ const AIInsightsCard = ({ onOpenModal }: AIInsightsCardProps) => {
                 className="group relative p-4 bg-accent rounded-lg hover:bg-accent/70 transition-all duration-200 cursor-pointer"
               >
                 <div className="flex items-start gap-3">
-                  {/* Icon & Emoji */}
+                  {/* Custom Icon */}
                   <div className="flex items-center gap-2 flex-shrink-0">
-                    <span className="text-2xl">{insight.emoji}</span>
+                    <div className="w-6 h-6 relative ">
+                      <Image 
+                        src={insight.iconSrc}
+                        alt={insight.iconAlt}
+                        width={32}
+                        height={32}
+                        className="object-contain"
+                      />
+                    </div>
                   </div>
                   
                   {/* Content */}

@@ -1,4 +1,5 @@
 import { ArrowRight, TrendingUp, Users, BarChart3 } from "lucide-react";
+import Image from "next/image";
 
 interface ChannelPerformanceCardProps {
   onOpenModal: () => void;
@@ -6,10 +7,42 @@ interface ChannelPerformanceCardProps {
 
 const ChannelPerformanceCard = ({ onOpenModal }: ChannelPerformanceCardProps) => {
   const channels = [
-    { emoji: "📱", name: "Discord", members: "1,247", growth: "+12", color: "#5865F2", percentage: "+0.97%" },
-    { emoji: "✈️", name: "Telegram", members: "892", growth: "+8", color: "#0088CC", percentage: "+0.90%" },
-    { emoji: "🐦", name: "X (Twitter)", members: "3,421", growth: "+23", color: "#1DA1F2", percentage: "+0.68%" },
-    { emoji: "🎭", name: "Farcaster", members: "567", growth: "+4", color: "#855DCD", percentage: "+0.71%" },
+    { 
+      iconSrc: "/images/socials/discord.svg", // Replace with your icon path
+      iconAlt: "Discord icon",
+      name: "Discord", 
+      members: "1,247", 
+      growth: "+12", 
+      color: "#5865F2", 
+      percentage: "+0.97%" 
+    },
+    { 
+      iconSrc: "/images/socials/telegram.svg", // Replace with your icon path
+      iconAlt: "Telegram icon",
+      name: "Telegram", 
+      members: "892", 
+      growth: "+8", 
+      color: "#0088CC", 
+      percentage: "+0.90%" 
+    },
+    { 
+      iconSrc: "/images/socials/x.svg", // Replace with your icon path
+      iconAlt: "Twitter icon",
+      name: "X (Twitter)", 
+      members: "3,421", 
+      growth: "+23", 
+      color: "#1DA1F2", 
+      percentage: "+0.68%" 
+    },
+    { 
+      iconSrc: "/images/socials/farcaster.svg", // Replace with your icon path
+      iconAlt: "Farcaster icon",
+      name: "Farcaster", 
+      members: "567", 
+      growth: "+4", 
+      color: "#855DCD", 
+      percentage: "+0.71%" 
+    },
   ];
 
   const totalMembers = channels.reduce((sum, ch) => sum + parseInt(ch.members.replace(/,/g, '')), 0);
@@ -19,8 +52,8 @@ const ChannelPerformanceCard = ({ onOpenModal }: ChannelPerformanceCardProps) =>
     <div className="bg-card border border-border rounded-xl p-6 hover:border-accent transition-all duration-300 shadow-sm hover:shadow-md">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
         <div className="flex items-center gap-3">
-          <div className="p-2 rounded-lg bg-gblue/20">
-            <BarChart3 className="w-5 h-5 text-gblue" />
+          <div className="p-3 rounded-xl bg-gradient-to-br from-accent/70 to-accent">
+            <BarChart3 className="w-5 h-5 " />
           </div>
           <div>
             <h3 className="text-lg font-semibold">Channel Performance Overview</h3>
@@ -58,18 +91,26 @@ const ChannelPerformanceCard = ({ onOpenModal }: ChannelPerformanceCardProps) =>
         {channels.map((channel, idx) => (
           <div 
             key={idx} 
-            className="group relative p-5 bg-accent rounded-xl hover:bg-accent/70 transition-all duration-200 cursor-pointer border border-transparent hover:border-border overflow-hidden"
+            className="group relative p-5 bg-accent rounded-xl hover:bg-accent/70 transition-all duration-200 cursor-pointer border border-border hover:border-border overflow-hidden"
           >
             {/* Colored top border indicator */}
-            <div 
+            {/* <div 
               className="absolute top-0 left-0 right-0 h-1 opacity-50"
               style={{ backgroundColor: channel.color }}
-            />
+            /> */}
             
             {/* Content */}
             <div className="relative">
               <div className="flex items-center justify-between mb-3">
-                <span className="text-3xl">{channel.emoji}</span>
+                <div className="w-8 h-12 relative flex items-center justify-center">
+                  <Image 
+                    src={channel.iconSrc}
+                    alt={channel.iconAlt}
+                    width={32}
+                    height={32}
+                    className="object-contain"
+                  />
+                </div>
                 <div className="opacity-0 group-hover:opacity-100 transition-opacity">
                   <ArrowRight className="w-4 h-4 text-muted-foreground" />
                 </div>
