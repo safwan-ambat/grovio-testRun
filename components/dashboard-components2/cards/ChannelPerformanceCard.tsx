@@ -1,4 +1,4 @@
-import { ArrowRight, TrendingUp, Users, BarChart3 } from "lucide-react";
+import { ArrowRight, TrendingUp, BarChart3, Sparkles } from "lucide-react";
 import Image from "next/image";
 
 interface ChannelPerformanceCardProps {
@@ -8,7 +8,7 @@ interface ChannelPerformanceCardProps {
 const ChannelPerformanceCard = ({ onOpenModal }: ChannelPerformanceCardProps) => {
   const channels = [
     { 
-      iconSrc: "/images/socials/discord.svg", // Replace with your icon path
+      iconSrc: "/images/socials/discord.svg",
       iconAlt: "Discord icon",
       name: "Discord", 
       members: "1,247", 
@@ -17,7 +17,7 @@ const ChannelPerformanceCard = ({ onOpenModal }: ChannelPerformanceCardProps) =>
       percentage: "+0.97%" 
     },
     { 
-      iconSrc: "/images/socials/telegram.svg", // Replace with your icon path
+      iconSrc: "/images/socials/telegram.svg",
       iconAlt: "Telegram icon",
       name: "Telegram", 
       members: "892", 
@@ -26,7 +26,7 @@ const ChannelPerformanceCard = ({ onOpenModal }: ChannelPerformanceCardProps) =>
       percentage: "+0.90%" 
     },
     { 
-      iconSrc: "/images/socials/x.svg", // Replace with your icon path
+      iconSrc: "/images/socials/x.svg",
       iconAlt: "Twitter icon",
       name: "X (Twitter)", 
       members: "3,421", 
@@ -35,7 +35,7 @@ const ChannelPerformanceCard = ({ onOpenModal }: ChannelPerformanceCardProps) =>
       percentage: "+0.68%" 
     },
     { 
-      iconSrc: "/images/socials/farcaster.svg", // Replace with your icon path
+      iconSrc: "/images/socials/farcaster.svg",
       iconAlt: "Farcaster icon",
       name: "Farcaster", 
       members: "567", 
@@ -45,45 +45,30 @@ const ChannelPerformanceCard = ({ onOpenModal }: ChannelPerformanceCardProps) =>
     },
   ];
 
-  const totalMembers = channels.reduce((sum, ch) => sum + parseInt(ch.members.replace(/,/g, '')), 0);
-  const totalGrowth = channels.reduce((sum, ch) => sum + parseInt(ch.growth), 0);
-
   return (
-    <div className="bg-card border border-border rounded-xl p-6 hover:border-accent transition-all duration-300 shadow-sm hover:shadow-md">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-        <div className="flex items-center gap-3">
-          <div className="p-3 rounded-xl bg-gradient-to-br from-accent/70 to-accent">
-            <BarChart3 className="w-5 h-5 " />
+    <div className="bg-card border border-border rounded-2xl p-6 hover:border-accent/60 transition-all duration-300 shadow-lg hover:shadow-xl">
+      {/* Header Section */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+        <div className="flex items-center gap-4">
+          <div className="relative p-3 rounded-xl bg-gradient-to-br from-accent/70 to-accent">
+            <BarChart3 className="w-6 h-6 " />
+      
           </div>
           <div>
-            <h3 className="text-lg font-semibold">Channel Performance Overview</h3>
-            <p className="text-xs text-muted-foreground">This Week's Growth Metrics</p>
+            <h3 className="text-xl font-bold tracking-tight">Channel Performance</h3>
+            <p className="text-sm text-muted-foreground flex items-center gap-1.5 mt-0.5">
+              <Sparkles className="w-3.5 h-3.5" />
+              This Week's Growth Metrics
+            </p>
           </div>
         </div>
         <button
           onClick={onOpenModal}
-          className="text-xs text-primary hover:text-primary/80 transition-colors flex items-center gap-1 px-3 py-1.5 rounded-lg hover:bg-accent self-start sm:self-auto"
+          className="group text-sm font-medium text-foreground/90 hover:text-foreground transition-all flex items-center gap-2 px-4 py-2.5 rounded-xl bg-accent/50 hover:bg-accent border border-border hover:border-gblue/40 self-start sm:self-auto"
         >
-          Detailed View <ArrowRight className="w-3 h-3" />
+          View Details 
+          <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
         </button>
-      </div>
-
-      {/* Summary Stats */}
-      <div className="grid grid-cols-2 gap-4 mb-6 p-4 bg-accent rounded-lg">
-        <div className="text-center">
-          <div className="flex items-center justify-center gap-1 mb-1">
-            <Users className="w-4 h-4 text-gblue" />
-            <span className="text-xs text-muted-foreground">Total Members</span>
-          </div>
-          <div className="text-2xl font-bold">{totalMembers.toLocaleString()}</div>
-        </div>
-        <div className="text-center">
-          <div className="flex items-center justify-center gap-1 mb-1">
-            <TrendingUp className="w-4 h-4 text-ggreen" />
-            <span className="text-xs text-muted-foreground">Today's Growth</span>
-          </div>
-          <div className="text-2xl font-bold text-ggreen">+{totalGrowth}</div>
-        </div>
       </div>
 
       {/* Channels Grid */}
@@ -91,18 +76,22 @@ const ChannelPerformanceCard = ({ onOpenModal }: ChannelPerformanceCardProps) =>
         {channels.map((channel, idx) => (
           <div 
             key={idx} 
-            className="group relative p-5 bg-accent rounded-xl hover:bg-accent/70 transition-all duration-200 cursor-pointer border border-border hover:border-border overflow-hidden"
+            className="group relative p-5 bg-gradient-to-br from-accent/40 to-accent/20 rounded-2xl hover:from-accent/60 hover:to-accent/40 transition-all duration-300 cursor-pointer border border-border hover:border-gblue/30 overflow-hidden hover:shadow-lg"
           >
-            {/* Colored top border indicator */}
-            {/* <div 
-              className="absolute top-0 left-0 right-0 h-1 opacity-50"
-              style={{ backgroundColor: channel.color }}
-            /> */}
+         
+            
+            {/* Gradient overlay on hover */}
+            <div 
+              className="absolute inset-0 opacity-0 group-hover:opacity-5 transition-opacity pointer-events-none"
+              style={{ 
+                background: `radial-gradient(circle at top right, ${channel.color}, transparent 70%)`
+              }}
+            />
             
             {/* Content */}
             <div className="relative">
-              <div className="flex items-center justify-between mb-3">
-                <div className="w-8 h-12 relative flex items-center justify-center">
+              <div className="flex items-center justify-between mb-4">
+                <div className="w-10 h-10 relative flex items-center justify-center bg-background/50 rounded-xl p-2 group-hover:scale-110 transition-transform">
                   <Image 
                     src={channel.iconSrc}
                     alt={channel.iconAlt}
@@ -111,27 +100,27 @@ const ChannelPerformanceCard = ({ onOpenModal }: ChannelPerformanceCardProps) =>
                     className="object-contain"
                   />
                 </div>
-                <div className="opacity-0 group-hover:opacity-100 transition-opacity">
-                  <ArrowRight className="w-4 h-4 text-muted-foreground" />
-                </div>
+              
               </div>
               
-              <h4 className="font-semibold text-base mb-2">{channel.name}</h4>
+              <h4 className="font-bold text-base mb-3  transition-colors">{channel.name}</h4>
               
-              <div className="space-y-2">
+              <div className="space-y-3">
                 <div className="flex items-baseline justify-between">
-                  <span className="text-xs text-muted-foreground">Members</span>
-                  <span className="text-lg font-bold">{channel.members}</span>
+                  <span className="text-xs font-medium text-muted-foreground uppercase tracking-wide">Members</span>
+                  <span className="text-2xl font-bold">{channel.members}</span>
                 </div>
                 
-                <div className="flex items-center justify-between pt-2 border-t border-border">
-                  <div className="flex items-center gap-1">
-                    <TrendingUp className="w-3 h-3 text-ggreen" />
-                    <span className="text-xs text-muted-foreground">Today</span>
+                <div className="flex items-center justify-between pt-3 border-t border-border/50">
+                  <div className="flex items-center gap-1.5">
+                    <div className="p-1 bg-ggreen/10 rounded">
+                      <TrendingUp className="w-3 h-3 text-ggreen" />
+                    </div>
+                    <span className="text-xs font-medium text-muted-foreground">Today</span>
                   </div>
-                  <div className="flex items-center gap-1">
-                    <span className="text-sm font-semibold text-ggreen">{channel.growth}</span>
-                    <span className="text-[10px] text-gmid">({channel.percentage})</span>
+                  <div className="flex items-center gap-1.5">
+                    <span className="text-base font-bold text-ggreen">{channel.growth}</span>
+                    <span className="text-xs text-gmid font-medium">{channel.percentage}</span>
                   </div>
                 </div>
               </div>
@@ -141,10 +130,13 @@ const ChannelPerformanceCard = ({ onOpenModal }: ChannelPerformanceCardProps) =>
       </div>
 
       {/* Performance Indicator */}
-      <div className="mt-6 pt-4 border-t border-border flex items-center justify-center gap-2">
-        <div className="flex items-center gap-1 text-xs text-muted-foreground">
-          <div className="w-2 h-2 rounded-full bg-ggreen animate-pulse" />
-          <span>All channels performing well</span>
+      <div className="mt-8 pt-5 border-t border-border/50 flex items-center justify-center gap-2">
+        <div className="flex items-center gap-2 px-4 py-2  rounded-full ">
+          <div className="relative">
+            <div className="w-2 h-2 rounded-full " />
+            <div className="absolute inset-0 w-2 h-2 rounded-full bg-ggreen " />
+          </div>
+          <span className="text-sm font-medium ">All channels performing well</span>
         </div>
       </div>
     </div>

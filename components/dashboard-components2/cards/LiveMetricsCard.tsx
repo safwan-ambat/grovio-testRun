@@ -30,7 +30,7 @@ const LiveMetricsCard = ({ onOpenModal }: LiveMetricsCardProps) => {
   ];
 
   return (
-    <div className="col-span-5 bg-card border border-border rounded-2xl p-5 shadow-sm hover:shadow-lg hover:scale-[1.01] transition-all duration-300">
+    <div className="col-span-8 bg-card border border-border rounded-2xl p-5 shadow-sm hover:shadow-lg hover:scale-[1.01] transition-all duration-300">
       {/* Header */}
       <div className="flex items-start justify-between mb-6">
         <div className="flex items-center gap-3">

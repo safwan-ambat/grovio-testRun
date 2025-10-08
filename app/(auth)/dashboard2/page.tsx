@@ -4,7 +4,7 @@ import { RefreshCw, AlertCircle } from "lucide-react";
 import ContentPipelineCard from "@/components/dashboard-components2/cards/ContentPipelineCard";
 import ActiveTasksCard from "@/components/dashboard-components2/cards/ActiveTasksCard";
 import LiveMetricsCard from "@/components/dashboard-components2/cards/LiveMetricsCard";
-import SystemHealthCard from "@/components/dashboard-components2/cards/SystemHealthCard";
+
 import ExecutionLogsCard from "@/components/dashboard-components2/cards/ExecutionLogsCard";
 import AIInsightsCard from "@/components/dashboard-components2/cards/AIInsightsCard";
 import ChannelPerformanceCard from "@/components/dashboard-components2/cards/ChannelPerformanceCard";
@@ -88,7 +88,7 @@ const Dashboard = () => {
         {/* Second Row - Live Metrics and System Health */}
         <div className="grid grid-cols-1 md:grid-cols-8 gap-4 mb-4 pb-6">
           <LiveMetricsCard onOpenModal={() => setActiveModal("metrics")} />
-          <SystemHealthCard onOpenModal={() => setActiveModal("system")} />
+         
         </div>
         
         {/* Third Row - Execution Logs and AI Insights */}

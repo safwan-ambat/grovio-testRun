@@ -58,7 +58,7 @@ const AIInsightsCard = ({ onOpenModal }: AIInsightsCardProps) => {
   };
 
   return (
-    <div className="bg-card border border-border rounded-xl p-6 hover:border-accent transition-all duration-300 shadow-sm hover:shadow-md relative overflow-hidden">
+    <div className="bg-card border border-border rounded-xl p-5 hover:border-accent transition-all duration-300 shadow-sm hover:shadow-md relative overflow-hidden">
       {/* Decorative gradient */}
       <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-gvio/20 to-transparent rounded-full blur-3xl" />
       

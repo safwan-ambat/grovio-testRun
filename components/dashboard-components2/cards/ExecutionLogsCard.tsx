@@ -54,7 +54,7 @@ const ExecutionLogsCard = ({ onOpenModal }: ExecutionLogsCardProps) => {
   };
 
   return (
-    <div className="bg-card border border-border rounded-2xl p-6 shadow-sm hover:shadow-md transition-all duration-300">
+    <div className="bg-card border border-border rounded-2xl p-5 shadow-sm hover:shadow-md transition-all duration-300">
       {/* Header */}
       <div className="flex items-start justify-between mb-5">
         <div className="flex items-center gap-3">

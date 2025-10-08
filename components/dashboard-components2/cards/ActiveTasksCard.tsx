@@ -45,7 +45,7 @@ const ActiveTasksCard = ({ onOpenModal }: ActiveTasksCardProps) => {
   };
 
   return (
-    <div className="bg-card border border-border rounded-xl p-6 hover:border-accent transition-all duration-300 shadow-sm hover:shadow-md">
+    <div className="bg-card border border-border rounded-xl p-5 hover:border-accent transition-all duration-300 shadow-sm hover:shadow-md">
       <div className="flex items-start justify-between mb-5">
         <div>
           <h3 className="text-lg font-semibold mb-1">Active Tasks</h3>
