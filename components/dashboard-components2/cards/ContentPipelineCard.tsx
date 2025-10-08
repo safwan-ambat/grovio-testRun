@@ -16,13 +16,13 @@ const ContentPipelineCard = ({ onOpenModal, onOpenCalendar }: ContentPipelineCar
         <div className="flex gap-3">
           <button
             onClick={onOpenCalendar}
-            className="text-xs text-primary hover:text-primary/80 transition-colors flex items-center gap-1"
+            className="text-xs font-medium text-primary flex items-center gap-1 px-3 py-1.5 rounded-md border border-transparent hover:border-accent/60 hover:bg-accent/20 transition-colors"
           >
             Calendar <ArrowRight className="w-3 h-3" />
           </button>
           <button
             onClick={onOpenModal}
-            className="text-xs text-primary hover:text-primary/80 transition-colors flex items-center gap-1"
+            className="text-xs font-medium text-primary flex items-center gap-1 px-3 py-1.5 rounded-md border border-transparent hover:border-accent/60 hover:bg-accent/20 transition-colors"
           >
             View All <ArrowRight className="w-3 h-3" />
           </button>

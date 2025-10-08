@@ -1,6 +1,7 @@
 import { useState } from "react";
 import BaseModal from "./BaseModal";
 import { TrendingUp, Users, MessageSquare, Activity } from "lucide-react";
+import Image from "next/image";
 
 interface ChannelPerformanceModalProps {
   onClose: () => void;
@@ -12,24 +13,24 @@ const ChannelPerformanceModal = ({ onClose }: ChannelPerformanceModalProps) => {
   const tabs = ["Overview", "Discord", "Telegram", "X (Twitter)", "Farcaster"];
 
   const stats = [
-    { value: "6,127", label: "Total Members", icon: <Users className="w-4 h-4" />, color: "text-gblue" },
+    { value: "6,127", label: "Total Members", icon: <Users className="w-4 h-4" />, color: "text-foreground" },
     { value: "+47", label: "Today's Growth", icon: <TrendingUp className="w-4 h-4" />, color: "text-ggreen" },
-    { value: "89.2%", label: "Avg Engagement", icon: <Activity className="w-4 h-4" />, color: "text-gvio" },
+    { value: "89.2%", label: "Avg Engagement", icon: <Activity className="w-4 h-4" />, color: "text-foreground" },
     { value: "234", label: "Messages Today", icon: <MessageSquare className="w-4 h-4" />, color: "text-foreground" },
   ];
 
   const engagement = [
-    { emoji: "📱", name: "Discord", percentage: 92.3 },
-    { emoji: "✈️", name: "Telegram", percentage: 87.1 },
-    { emoji: "🎭", name: "Farcaster", percentage: 82.6 },
-    { emoji: "🐦", name: "X (Twitter)", percentage: 78.4 },
+    { iconSrc: "/images/socials/discord.svg", iconAlt: "Discord", name: "Discord", percentage: 92.3 },
+    { iconSrc: "/images/socials/telegram.svg", iconAlt: "Telegram", name: "Telegram", percentage: 87.1 },
+    { iconSrc: "/images/socials/farcaster.svg", iconAlt: "Farcaster", name: "Farcaster", percentage: 82.6 },
+    { iconSrc: "/images/socials/x.svg", iconAlt: "X", name: "X (Twitter)", percentage: 78.4 },
   ];
 
   const peakTimes = [
-    { emoji: "📱", name: "Discord", time: "6-8 PM EST" },
-    { emoji: "✈️", name: "Telegram", time: "7-9 PM EST" },
-    { emoji: "🐦", name: "X (Twitter)", time: "12-2 PM EST" },
-    { emoji: "🎭", name: "Farcaster", time: "9-11 AM EST" },
+    { iconSrc: "/images/socials/discord.svg", iconAlt: "Discord", name: "Discord", time: "6-8 PM EST" },
+    { iconSrc: "/images/socials/telegram.svg", iconAlt: "Telegram", name: "Telegram", time: "7-9 PM EST" },
+    { iconSrc: "/images/socials/x.svg", iconAlt: "X", name: "X (Twitter)", time: "12-2 PM EST" },
+    { iconSrc: "/images/socials/farcaster.svg", iconAlt: "Farcaster", name: "Farcaster", time: "9-11 AM EST" },
   ];
 
   return (
@@ -95,16 +96,24 @@ const ChannelPerformanceModal = ({ onClose }: ChannelPerformanceModalProps) => {
               <div key={idx}>
                 <div className="flex items-center justify-between mb-2">
                   <div className="flex items-center gap-2.5">
-                    <span className="text-xl">{channel.emoji}</span>
+                    <div className="w-6 h-6 relative">
+                      <Image 
+                        src={channel.iconSrc}
+                        alt={channel.iconAlt}
+                        width={24}
+                        height={24}
+                        className="object-contain"
+                      />
+                    </div>
                     <span className="font-medium text-sm">{channel.name}</span>
                   </div>
-                  <span className={`font-bold text-sm ${channel.percentage > 85 ? 'text-ggreen' : 'text-foreground'}`}>
+                  <span className="font-bold text-sm text-foreground">
                     {channel.percentage}%
                   </span>
                 </div>
-                <div className="h-2.5 bg-accent/30 rounded-full overflow-hidden">
+                <div className="h-1.5 bg-accent/30 rounded-full overflow-hidden">
                   <div
-                    className={`h-full ${channel.percentage > 85 ? "bg-ggreen" : "bg-gblue"} transition-all duration-500`}
+                    className="h-full bg-gvio/50 transition-all duration-500"
                     style={{ width: `${channel.percentage}%` }}
                   />
                 </div>
@@ -124,10 +133,18 @@ const ChannelPerformanceModal = ({ onClose }: ChannelPerformanceModalProps) => {
                 className="flex items-center justify-between p-3.5 bg-accent/30 rounded-xl hover:bg-accent/50 transition-all border border-transparent hover:border-border"
               >
                 <div className="flex items-center gap-2.5">
-                  <span className="text-xl">{channel.emoji}</span>
+                  <div className="w-6 h-6 relative">
+                    <Image 
+                      src={channel.iconSrc}
+                      alt={channel.iconAlt}
+                      width={24}
+                      height={24}
+                      className="object-contain"
+                    />
+                  </div>
                   <span className="font-medium text-sm">{channel.name}</span>
                 </div>
-                <span className="text-sm font-bold text-gblue">{channel.time}</span>
+                <span className="text-sm font-bold text-foreground">{channel.time}</span>
               </div>
             ))}
           </div>

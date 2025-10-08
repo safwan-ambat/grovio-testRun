@@ -132,7 +132,7 @@ const ContentPipelineModal = ({ onClose }: ContentPipelineModalProps) => {
                   <div className="text-sm text-muted-foreground mb-3">
                     {item.meta}
                   </div>
-                  <div className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 ${styles.bg} ${styles.text} text-[11px] font-bold uppercase rounded-lg border border-current/20`}>
+                  <div className={`inline-flex items-center gap-1.5 px-2 py-1 ${styles.bg} ${styles.text} text-[12px] font-medium rounded-full border`}>
                     {styles.icon}
                     {item.status}
                   </div>

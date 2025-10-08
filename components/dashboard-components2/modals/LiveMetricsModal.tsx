@@ -1,5 +1,6 @@
 import BaseModal from "./BaseModal";
 import { TrendingUp, Users, Activity, MessageSquare } from "lucide-react";
+import Image from "next/image";
 
 interface LiveMetricsModalProps {
   onClose: () => void;
@@ -8,16 +9,16 @@ interface LiveMetricsModalProps {
 const LiveMetricsModal = ({ onClose }: LiveMetricsModalProps) => {
   const stats = [
     { value: "+47", label: "New Members Today", icon: <TrendingUp className="w-4 h-4" />, color: "text-ggreen" },
-    { value: "1,247", label: "Total Active Members", icon: <Users className="w-4 h-4" />, color: "text-gblue" },
-    { value: "89.2%", label: "Engagement Rate", icon: <Activity className="w-4 h-4" />, color: "text-gvio" },
+    { value: "1,247", label: "Total Active Members", icon: <Users className="w-4 h-4" />, color: "text-foreground" },
+    { value: "89.2%", label: "Engagement Rate", icon: <Activity className="w-4 h-4" />, color: "text-foreground" },
     { value: "234", label: "Messages Today", icon: <MessageSquare className="w-4 h-4" />, color: "text-foreground" },
   ];
 
   const channelEngagement = [
-    { emoji: "📱", name: "Discord", messages: "156 messages", engagement: "92.3%" },
-    { emoji: "✈️", name: "Telegram", messages: "89 messages", engagement: "87.1%" },
-    { emoji: "🐦", name: "X (Twitter)", messages: "45 interactions", engagement: "78.4%" },
-    { emoji: "🎭", name: "Farcaster", messages: "23 casts", engagement: "82.6%" },
+    { iconSrc: "/images/socials/discord.svg", iconAlt: "Discord", name: "Discord", messages: "156 messages", engagement: "92.3%" },
+    { iconSrc: "/images/socials/telegram.svg", iconAlt: "Telegram", name: "Telegram", messages: "89 messages", engagement: "87.1%" },
+    { iconSrc: "/images/socials/x.svg", iconAlt: "X", name: "X (Twitter)", messages: "45 interactions", engagement: "78.4%" },
+    { iconSrc: "/images/socials/farcaster.svg", iconAlt: "Farcaster", name: "Farcaster", messages: "23 casts", engagement: "82.6%" },
   ];
 
   return (
@@ -61,7 +62,15 @@ const LiveMetricsModal = ({ onClose }: LiveMetricsModalProps) => {
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           {channelEngagement.map((channel, idx) => (
             <div key={idx} className="text-center p-4 bg-accent/30 rounded-xl border border-border">
-              <div className="text-3xl mb-3">{channel.emoji}</div>
+              <div className="w-8 h-8 relative mx-auto mb-3">
+                <Image 
+                  src={channel.iconSrc}
+                  alt={channel.iconAlt}
+                  width={40}
+                  height={40}
+                  className="object-contain"
+                />
+              </div>
               <div className="font-bold text-sm mb-2">{channel.name}</div>
               <div className="text-xs text-muted-foreground mb-2">{channel.messages}</div>
               <div className="text-xs font-bold text-foreground">{channel.engagement}</div>

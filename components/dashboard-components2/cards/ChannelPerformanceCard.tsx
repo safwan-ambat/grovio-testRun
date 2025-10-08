@@ -64,7 +64,7 @@ const ChannelPerformanceCard = ({ onOpenModal }: ChannelPerformanceCardProps) =>
         </div>
         <button
           onClick={onOpenModal}
-          className="group text-sm font-medium text-foreground/90 hover:text-foreground transition-all flex items-center gap-2 px-4 py-2.5 rounded-xl bg-accent/50 hover:bg-accent border border-border hover:border-gblue/40 self-start sm:self-auto"
+          className="text-xs font-medium text-primary flex items-center gap-1 px-3 py-1.5 rounded-md border border-transparent hover:border-accent/60 hover:bg-accent/20 transition-colors"
         >
           View Details 
           <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
