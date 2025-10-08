@@ -154,10 +154,10 @@ const ContentCalendarModal = ({ onClose }: ContentCalendarModalProps) => {
                       <div
                         key={eventIdx}
                         className={`
-                          text-[11px] p-1.5 rounded-lg border-l-[3px] cursor-pointer hover:translate-x-1 transition-all
+                          text-[11px] p-1.5 rounded-lg border cursor-pointer hover:translate-x-1 transition-all
                           ${event.type === "content"
-                            ? "bg-ggreen/10 border-l-ggreen hover:bg-ggreen/20"
-                            : "bg-gvio/10 border-l-gvio hover:bg-gvio/20"
+                            ? "bg-ggray/40 border-ggray hover:bg-ggray/50"
+                            : "bg-gvio/10 border-gvio/50 hover:bg-gvio/20"
                           }
                         `}
                         title={`${event.time} - ${event.title} (${event.channels})`}
@@ -188,11 +188,11 @@ const ContentCalendarModal = ({ onClose }: ContentCalendarModalProps) => {
       {/* Legend */}
       <div className="flex items-center gap-6 pt-5 border-t border-border/50">
         <div className="flex items-center gap-2">
-          <div className="w-5 h-5 rounded-lg bg-ggreen/10 border-l-[3px] border-l-ggreen" />
+          <div className="w-5 h-5 rounded-lg bg-ggreen/10 border border-ggreen" />
           <span className="text-sm font-medium">Scheduled Content</span>
         </div>
         <div className="flex items-center gap-2">
-          <div className="w-5 h-5 rounded-lg bg-gvio/10 border-l-[3px] border-l-gvio" />
+          <div className="w-5 h-5 rounded-lg bg-gvio/10 border border-gvio" />
           <span className="text-sm font-medium">Campaign</span>
         </div>
         <div className="flex items-center gap-2">

@@ -144,7 +144,7 @@ const ChannelPerformanceModal = ({ onClose }: ChannelPerformanceModalProps) => {
                   </div>
                   <span className="font-medium text-sm">{channel.name}</span>
                 </div>
-                <span className="text-sm font-bold text-foreground">{channel.time}</span>
+                <span className="text-sm font-medium text-foreground">{channel.time}</span>
               </div>
             ))}
           </div>
