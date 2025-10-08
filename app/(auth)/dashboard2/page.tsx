@@ -33,8 +33,8 @@ const Dashboard = () => {
   };
 
   return (
-    <div className="min-h-screen flex w-full bg-background">
-      <main className="flex-1 p-4 md:p-6 lg:p-8 max-w-[1800px] mx-auto">
+    <div className="min-h-screen flex w-full bg-background  mx-auto">
+      <main className="flex-1   max-w-5xl mx-auto">
         {/* Dashboard Header */}
         <div className="pb-6 border-b border-border mb-6">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">

@@ -46,7 +46,7 @@ const ChannelPerformanceCard = ({ onOpenModal }: ChannelPerformanceCardProps) =>
   ];
 
   return (
-    <div className="bg-card border border-border rounded-2xl p-6 hover:border-accent/60 transition-all duration-300 shadow-lg hover:shadow-xl">
+    <div className="bg-card border border-border rounded-2xl p-5 hover:border-accent/60 transition-all duration-300 shadow-lg hover:shadow-xl">
       {/* Header Section */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
         <div className="flex items-center gap-4">
