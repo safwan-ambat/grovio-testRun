@@ -34,15 +34,15 @@ const Dashboard = () => {
 
   return (
     <div className="min-h-screen flex w-full bg-background  mx-auto">
-      <main className="flex-1   max-w-5xl mx-auto">
+      <main className="flex-1   max-w-5xl mx-auto pt-6">
         {/* Dashboard Header */}
         <div className="pb-6 border-b border-border mb-6">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
-              <h1 className="text-3xl font-bold mb-2 bg-gradient-to-r from-primary to-gblue bg-clip-text text-transparent">
+              {/* <h1 className="text-3xl font-bold mb-2 bg-gradient-to-r from-primary to-gblue bg-clip-text text-transparent">
                 Operational Overview
-              </h1>
-              <p className="text-sm text-muted-foreground">
+              </h1> */}
+              <p className=" text-muted-foreground">
                 Monitor your community operations and automation in real-time
               </p>
             </div>

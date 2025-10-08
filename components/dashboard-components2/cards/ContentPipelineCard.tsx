@@ -18,7 +18,7 @@ const ContentPipelineCard = ({ onOpenModal, onOpenCalendar }: ContentPipelineCar
             onClick={onOpenCalendar}
             className="text-xs text-primary hover:text-primary/80 transition-colors flex items-center gap-1"
           >
-            📅 Calendar <ArrowRight className="w-3 h-3" />
+            Calendar <ArrowRight className="w-3 h-3" />
           </button>
           <button
             onClick={onOpenModal}

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import BaseModal from "./BaseModal";
+import { Search, CheckCircle2, XCircle, Clock, ChevronLeft, ChevronRight } from "lucide-react";
 
 interface ExecutionLogsModalProps {
   onClose: () => void;
@@ -22,16 +23,22 @@ const ExecutionLogsModal = ({ onClose }: ExecutionLogsModalProps) => {
     { time: "18:10:15", channel: "Telegram", action: "Channel update broadcast", status: "pending", duration: "-" },
   ];
 
-  const statusIcons = {
-    success: "✅",
-    failed: "❌",
-    pending: "⏳",
-  };
-
-  const statusColors = {
-    success: "text-success",
-    failed: "text-destructive",
-    pending: "text-warning",
+  const statusConfig = {
+    success: {
+      icon: <CheckCircle2 className="w-3.5 h-3.5" />,
+      color: "text-ggreen",
+      bg: "bg-ggreen/10"
+    },
+    failed: {
+      icon: <XCircle className="w-3.5 h-3.5" />,
+      color: "text-gred",
+      bg: "bg-gred/10"
+    },
+    pending: {
+      icon: <Clock className="w-3.5 h-3.5" />,
+      color: "text-gmid",
+      bg: "bg-gmid/10"
+    },
   };
 
   return (
@@ -41,16 +48,17 @@ const ExecutionLogsModal = ({ onClose }: ExecutionLogsModalProps) => {
       title="Execution Logs"
       subtitle="Last 24 Hours"
     >
+      {/* Filters */}
       <div className="flex gap-2 flex-wrap mb-5">
         {filters.map((filter) => (
           <button
             key={filter}
             onClick={() => setActiveFilter(filter.toLowerCase())}
             className={`
-              px-4 py-2 rounded-lg text-[13px] font-medium transition-all border
+              px-4 py-2.5 rounded-xl text-sm font-medium border border-transparent
               ${activeFilter === filter.toLowerCase()
-                ? "bg-primary text-primary-foreground border-primary"
-                : "bg-muted/50 border-border hover:bg-muted"
+                ? "bg-card text-foreground !border-border"
+                : "bg-accent/30 text-muted-foreground border-transparent"
               }
             `}
           >
@@ -59,16 +67,21 @@ const ExecutionLogsModal = ({ onClose }: ExecutionLogsModalProps) => {
         ))}
       </div>
 
-      <input
-        type="text"
-        placeholder="Search logs..."
-        value={searchQuery}
-        onChange={(e) => setSearchQuery(e.target.value)}
-        className="w-full px-3 py-2 bg-hover-bg border border-border rounded-lg text-sm mb-5 focus:outline-none focus:border-primary transition-colors"
-      />
+      {/* Search Bar */}
+      <div className="relative mb-6">
+        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+        <input
+          type="text"
+          placeholder="Search logs..."
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+          className="w-full pl-10 pr-4 py-3 bg-card border border-border rounded-xl text-sm focus:outline-none focus:border-accent"
+        />
+      </div>
 
-      <div className="bg-hover-bg rounded-lg overflow-hidden">
-        <div className="grid grid-cols-[80px_120px_1fr_100px_80px] gap-4 p-3 bg-muted font-semibold text-xs text-muted-foreground border-b border-border">
+      {/* Logs Table */}
+      <div className="bg-card border border-border rounded-xl overflow-hidden">
+        <div className="grid grid-cols-[90px_120px_1fr_120px_90px] gap-4 p-4 bg-accent/30 font-bold text-xs text-foreground/80 border-b border-border">
           <div>Time</div>
           <div>Channel</div>
           <div>Action</div>
@@ -76,30 +89,43 @@ const ExecutionLogsModal = ({ onClose }: ExecutionLogsModalProps) => {
           <div>Duration</div>
         </div>
 
-        {logs.map((log, idx) => (
-          <div
-            key={idx}
-            className="grid grid-cols-[80px_120px_1fr_100px_80px] gap-4 p-3 border-b border-border/50 last:border-0 hover:bg-elevated transition-colors text-xs items-center"
-          >
-            <div className="text-muted-foreground">{log.time}</div>
-            <div>
-              <span className="px-2 py-0.5 bg-muted text-[10px] rounded">{log.channel}</span>
+        {logs.map((log, idx) => {
+          const config = statusConfig[log.status as keyof typeof statusConfig];
+          return (
+            <div
+              key={idx}
+              className="grid grid-cols-[90px_120px_1fr_120px_90px] gap-4 p-4 border-b border-border/50 last:border-0 text-sm items-center"
+            >
+              <div className="text-muted-foreground font-medium">{log.time}</div>
+              <div>
+                <span className="px-2.5 py-1 bg-accent text-xs font-medium rounded-lg border border-border">
+                  {log.channel}
+                </span>
+              </div>
+              <div className="text-foreground/90">{log.action}</div>
+              <div>
+                <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 ${config.bg} ${config.color} text-xs font-medium rounded-full border border-current/20`}>
+                 
+                  {log.status.charAt(0).toUpperCase() + log.status.slice(1)}
+                </span>
+              </div>
+              <div className="text-muted-foreground font-medium">{log.duration}</div>
             </div>
-            <div>{log.action}</div>
-            <div className={statusColors[log.status as keyof typeof statusColors]}>
-              {statusIcons[log.status as keyof typeof statusIcons]} {log.status.charAt(0).toUpperCase() + log.status.slice(1)}
-            </div>
-            <div className="text-muted-foreground">{log.duration}</div>
-          </div>
-        ))}
+          );
+        })}
       </div>
 
-      <div className="flex items-center justify-center gap-2 mt-6">
-        <button className="px-3 py-2 bg-muted rounded text-xs hover:bg-muted/80 transition-colors">←</button>
-        <button className="px-3 py-2 bg-primary text-primary-foreground rounded text-xs font-medium">1</button>
-        <button className="px-3 py-2 bg-muted rounded text-xs hover:bg-muted/80 transition-colors">2</button>
-        <button className="px-3 py-2 bg-muted rounded text-xs hover:bg-muted/80 transition-colors">3</button>
-        <button className="px-3 py-2 bg-muted rounded text-xs hover:bg-muted/80 transition-colors">→</button>
+      {/* Pagination */}
+      <div className="flex items-center justify-center gap-2 mt-6 pt-5 border-t border-border/50">
+        <button className="p-2 bg-accent rounded-lg border border-border">
+          <ChevronLeft className="w-4 h-4" />
+        </button>
+        <button className="px-4 py-2 bg-accent text-foreground rounded-lg font-bold text-sm border-2 border-foreground/20">1</button>
+        <button className="px-4 py-2 bg-accent rounded-lg text-sm border border-border">2</button>
+        <button className="px-4 py-2 bg-accent rounded-lg text-sm border border-border">3</button>
+        <button className="p-2 bg-accent rounded-lg border border-border">
+          <ChevronRight className="w-4 h-4" />
+        </button>
       </div>
     </BaseModal>
   );

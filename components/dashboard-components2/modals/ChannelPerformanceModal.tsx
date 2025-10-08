@@ -1,5 +1,6 @@
 import { useState } from "react";
 import BaseModal from "./BaseModal";
+import { TrendingUp, Users, MessageSquare, Activity } from "lucide-react";
 
 interface ChannelPerformanceModalProps {
   onClose: () => void;
@@ -11,10 +12,10 @@ const ChannelPerformanceModal = ({ onClose }: ChannelPerformanceModalProps) => {
   const tabs = ["Overview", "Discord", "Telegram", "X (Twitter)", "Farcaster"];
 
   const stats = [
-    { value: "6,127", label: "Total Members" },
-    { value: "+47", label: "Today's Growth" },
-    { value: "89.2%", label: "Avg Engagement" },
-    { value: "234", label: "Messages Today" },
+    { value: "6,127", label: "Total Members", icon: <Users className="w-4 h-4" />, color: "text-gblue" },
+    { value: "+47", label: "Today's Growth", icon: <TrendingUp className="w-4 h-4" />, color: "text-ggreen" },
+    { value: "89.2%", label: "Avg Engagement", icon: <Activity className="w-4 h-4" />, color: "text-gvio" },
+    { value: "234", label: "Messages Today", icon: <MessageSquare className="w-4 h-4" />, color: "text-foreground" },
   ];
 
   const engagement = [
@@ -38,16 +39,17 @@ const ChannelPerformanceModal = ({ onClose }: ChannelPerformanceModalProps) => {
       title="Channel Performance Details"
       subtitle="This Week's Growth"
     >
-      <div className="flex gap-1 bg-elevated p-1.5 border border-border rounded-xl mb-5">
+      {/* Tabs */}
+      <div className="flex gap-1 bg-accent/30 p-1 border border-border rounded-xl mb-6">
         {tabs.map((tab) => (
           <button
             key={tab}
             onClick={() => setActiveTab(tab.toLowerCase().replace(" ", "-"))}
             className={`
-              flex-1 px-4 py-2 rounded-lg text-[13px] font-medium transition-all
+              flex-1 px-4 py-2.5 rounded-lg text-[13px] font-medium transition-all border border-transparent
               ${activeTab === tab.toLowerCase().replace(" ", "-")
-                ? "bg-primary text-primary-foreground"
-                : "text-muted-foreground hover:bg-muted/50"
+                ? "bg-card text-foreground !border-border shadow-sm"
+                : "text-muted-foreground hover:text-foreground hover:bg-accent/50"
               }
             `}
           >
@@ -56,38 +58,53 @@ const ChannelPerformanceModal = ({ onClose }: ChannelPerformanceModalProps) => {
         ))}
       </div>
 
+      {/* Stats Grid */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
         {stats.map((stat, idx) => (
-          <div key={idx} className="bg-hover-bg p-4 rounded-lg text-center">
-            <div className="text-2xl font-semibold text-success mb-1">{stat.value}</div>
-            <div className="text-xs text-muted-foreground">{stat.label}</div>
+          <div key={idx} className="bg-card border border-border p-5 rounded-xl text-center hover:border-accent/60 transition-all group">
+            <div className="flex items-center justify-center gap-2 mb-2">
+              <div className={`${stat.color} group-hover:scale-110 transition-transform`}>
+                {stat.icon}
+              </div>
+            </div>
+            <div className="text-2xl font-bold mb-1">{stat.value}</div>
+            <div className="text-xs text-muted-foreground font-medium">{stat.label}</div>
           </div>
         ))}
       </div>
 
-      <div className="bg-hover-bg rounded-lg p-5 mb-6">
-        <h4 className="font-semibold text-sm mb-4">Growth Comparison - This Week (Last 7 Days)</h4>
-        <div className="h-[200px] bg-gradient-to-br from-elevated to-muted rounded-lg flex items-center justify-center">
-          <span className="text-xs text-muted-foreground">📊 Multi-channel Growth Chart</span>
+      {/* Growth Chart Section */}
+      <div className="bg-card border border-border rounded-xl p-6 mb-6">
+        <h4 className="font-bold text-base mb-4">Growth Comparison</h4>
+        <p className="text-sm text-muted-foreground mb-4">Last 7 Days</p>
+        <div className="h-[220px] bg-accent/20 border border-border/50 rounded-xl flex items-center justify-center">
+          <div className="text-center">
+            <span className="text-3xl mb-2 block">📊</span>
+            <span className="text-sm text-muted-foreground">Multi-channel Growth Chart</span>
+          </div>
         </div>
       </div>
 
+      {/* Engagement and Peak Times */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div>
-          <h4 className="font-semibold text-sm mb-4">Engagement by Channel</h4>
-          <div className="space-y-3">
+        {/* Engagement by Channel */}
+        <div className="bg-card border border-border rounded-xl p-5">
+          <h4 className="font-bold text-base mb-4">Engagement by Channel</h4>
+          <div className="space-y-4">
             {engagement.map((channel, idx) => (
               <div key={idx}>
-                <div className="flex items-center justify-between mb-2 text-sm">
-                  <div className="flex items-center gap-2">
-                    <span className="text-lg">{channel.emoji}</span>
-                    <span>{channel.name}</span>
+                <div className="flex items-center justify-between mb-2">
+                  <div className="flex items-center gap-2.5">
+                    <span className="text-xl">{channel.emoji}</span>
+                    <span className="font-medium text-sm">{channel.name}</span>
                   </div>
-                  <span className="text-success font-medium">{channel.percentage}%</span>
+                  <span className={`font-bold text-sm ${channel.percentage > 85 ? 'text-ggreen' : 'text-foreground'}`}>
+                    {channel.percentage}%
+                  </span>
                 </div>
-                <div className="h-2 bg-muted rounded-full overflow-hidden">
+                <div className="h-2.5 bg-accent/30 rounded-full overflow-hidden">
                   <div
-                    className={`h-full ${channel.percentage > 80 ? "bg-success" : "bg-warning"} transition-all`}
+                    className={`h-full ${channel.percentage > 85 ? "bg-ggreen" : "bg-gblue"} transition-all duration-500`}
                     style={{ width: `${channel.percentage}%` }}
                   />
                 </div>
@@ -96,17 +113,21 @@ const ChannelPerformanceModal = ({ onClose }: ChannelPerformanceModalProps) => {
           </div>
         </div>
 
-        <div>
-          <h4 className="font-semibold text-sm mb-2">Peak Activity Times</h4>
-          <p className="text-xs text-muted-foreground mb-4">Optimal posting windows by channel</p>
+        {/* Peak Activity Times */}
+        <div className="bg-card border border-border rounded-xl p-5">
+          <h4 className="font-bold text-base mb-2">Peak Activity Times</h4>
+          <p className="text-sm text-muted-foreground mb-4">Optimal posting windows by channel</p>
           <div className="space-y-3">
             {peakTimes.map((channel, idx) => (
-              <div key={idx} className="flex items-center justify-between p-3 bg-hover-bg rounded-lg">
-                <div className="flex items-center gap-2">
-                  <span className="text-lg">{channel.emoji}</span>
-                  <span className="text-sm">{channel.name}</span>
+              <div 
+                key={idx} 
+                className="flex items-center justify-between p-3.5 bg-accent/30 rounded-xl hover:bg-accent/50 transition-all border border-transparent hover:border-border"
+              >
+                <div className="flex items-center gap-2.5">
+                  <span className="text-xl">{channel.emoji}</span>
+                  <span className="font-medium text-sm">{channel.name}</span>
                 </div>
-                <span className="text-sm text-success font-medium">{channel.time}</span>
+                <span className="text-sm font-bold text-gblue">{channel.time}</span>
               </div>
             ))}
           </div>

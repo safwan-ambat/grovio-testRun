@@ -1,6 +1,6 @@
 import { useState } from "react";
 import BaseModal from "./BaseModal";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Plus } from "lucide-react";
 
 interface ContentCalendarModalProps {
   onClose: () => void;
@@ -79,17 +79,18 @@ const ContentCalendarModal = ({ onClose }: ContentCalendarModalProps) => {
       title="Content Calendar"
       subtitle="Scheduled Posts & Campaigns"
     >
+      {/* Header Controls */}
       <div className="flex items-center justify-between mb-6">
-        <div className="flex gap-1 bg-elevated p-1 border border-border rounded-lg">
+        <div className="flex gap-1 bg-accent/30 p-1 border border-border rounded-xl">
           {viewButtons.map((btn) => (
             <button
               key={btn.id}
               onClick={() => setView(btn.id as typeof view)}
               className={`
-                px-3 py-1.5 rounded text-xs font-medium transition-all
+                px-4 py-2 rounded-lg text-sm font-medium transition-all border border-transparent
                 ${view === btn.id
-                  ? "bg-primary text-primary-foreground"
-                  : "text-muted-foreground hover:bg-muted/50"
+                  ? "bg-card text-foreground !border-border shadow-sm"
+                  : "text-muted-foreground hover:text-foreground hover:bg-accent/50"
                 }
               `}
             >
@@ -98,90 +99,105 @@ const ContentCalendarModal = ({ onClose }: ContentCalendarModalProps) => {
           ))}
         </div>
 
-        <button className="px-4 py-2 bg-primary text-primary-foreground rounded-lg text-sm font-medium hover:-translate-y-0.5 transition-all">
-          + Schedule New
+        <button className="group flex items-center gap-2 px-4 py-2.5 bg-accent hover:bg-accent/80 text-foreground rounded-xl text-sm font-medium transition-all border border-border hover:border-gblue/40">
+          <Plus className="w-4 h-4 group-hover:rotate-90 transition-transform" />
+          Schedule New
         </button>
       </div>
 
-      <div className="mb-4">
-        <div className="flex items-center justify-between mb-4">
-          <button className="p-2 hover:bg-hover-bg rounded-lg transition-colors">
+      {/* Calendar Navigation */}
+      <div className="mb-6">
+        <div className="flex items-center justify-between mb-5">
+          <button className="p-2.5 hover:bg-accent rounded-xl transition-all border border-transparent hover:border-border">
             <ChevronLeft className="w-5 h-5" />
           </button>
-          <h3 className="text-xl font-semibold">October 2025</h3>
-          <button className="p-2 hover:bg-hover-bg rounded-lg transition-colors">
+          <h3 className="text-2xl font-bold">October 2025</h3>
+          <button className="p-2.5 hover:bg-accent rounded-xl transition-all border border-transparent hover:border-border">
             <ChevronRight className="w-5 h-5" />
           </button>
         </div>
 
-        <div className="grid grid-cols-7 gap-px bg-border rounded-lg overflow-hidden">
-          {daysOfWeek.map((day) => (
-            <div key={day} className="bg-hover-bg p-3 text-center text-xs font-semibold text-muted-foreground">
-              {day}
-            </div>
-          ))}
-          
-          {calendarDays.map((day, idx) => {
-            const dayEvents = events[day.fullDate] || [];
-            const hasMoreEvents = dayEvents.length > 3;
-            const displayEvents = dayEvents.slice(0, 3);
-            
-            return (
-              <div
-                key={idx}
-                className={`
-                  bg-card p-2 min-h-[100px] relative
-                  ${!day.isCurrentMonth ? "opacity-50 bg-background" : ""}
-                  ${day.isToday ? "bg-hover-bg ring-2 ring-primary" : ""}
-                  hover:bg-hover-bg transition-colors cursor-pointer
-                `}
-              >
-                <div className={`text-xs mb-1 ${day.isToday ? "font-bold text-primary" : ""}`}>
-                  {day.date}
-                </div>
-                
-                <div className="space-y-1">
-                  {displayEvents.map((event, eventIdx) => (
-                    <div
-                      key={eventIdx}
-                      className={`
-                        text-[10px] p-1 rounded border-l-2 cursor-pointer hover:translate-x-0.5 transition-transform
-                        ${event.type === "content"
-                          ? "bg-gradient-to-r from-success/20 to-secondary/20 border-l-success"
-                          : "bg-gradient-to-r from-warning/20 to-orange-500/20 border-l-warning"
-                        }
-                      `}
-                      title={`${event.time} - ${event.title} (${event.channels})`}
-                    >
-                      <div className="font-medium truncate">{event.time}</div>
-                      <div className="truncate opacity-90">{event.title}</div>
-                    </div>
-                  ))}
-                  
-                  {hasMoreEvents && (
-                    <div className="text-[10px] text-primary font-medium">
-                      +{dayEvents.length - 3} more
-                    </div>
-                  )}
-                </div>
+        {/* Calendar Grid */}
+        <div className="border border-border rounded-xl overflow-hidden">
+          {/* Day Headers */}
+          <div className="grid grid-cols-7 bg-accent/30">
+            {daysOfWeek.map((day) => (
+              <div key={day} className="p-3 text-center text-sm font-bold text-foreground/80 border-r border-border last:border-r-0">
+                {day}
               </div>
-            );
-          })}
+            ))}
+          </div>
+          
+          {/* Calendar Days */}
+          <div className="grid grid-cols-7">
+            {calendarDays.map((day, idx) => {
+              const dayEvents = events[day.fullDate] || [];
+              const hasMoreEvents = dayEvents.length > 3;
+              const displayEvents = dayEvents.slice(0, 3);
+              
+              return (
+                <div
+                  key={idx}
+                  className={`
+                    relative p-3 min-h-[110px] border-r border-b border-border last:border-r-0
+                    ${!day.isCurrentMonth ? "bg-accent/10" : "bg-card"}
+                    ${day.isToday ? "bg-gblue/5 ring-2 ring-inset ring-gblue/30" : ""}
+                    hover:bg-accent/20 transition-all cursor-pointer group
+                  `}
+                >
+                  <div className={`text-sm font-semibold mb-2 ${day.isToday ? "text-gblue" : day.isCurrentMonth ? "text-foreground" : "text-muted-foreground"}`}>
+                    {day.date}
+                  </div>
+                  
+                  <div className="space-y-1.5">
+                    {displayEvents.map((event, eventIdx) => (
+                      <div
+                        key={eventIdx}
+                        className={`
+                          text-[11px] p-1.5 rounded-lg border-l-[3px] cursor-pointer hover:translate-x-1 transition-all
+                          ${event.type === "content"
+                            ? "bg-ggreen/10 border-l-ggreen hover:bg-ggreen/20"
+                            : "bg-gvio/10 border-l-gvio hover:bg-gvio/20"
+                          }
+                        `}
+                        title={`${event.time} - ${event.title} (${event.channels})`}
+                      >
+                        <div className="font-bold truncate">{event.time}</div>
+                        <div className="truncate text-muted-foreground">{event.title}</div>
+                      </div>
+                    ))}
+                    
+                    {hasMoreEvents && (
+                      <div className="text-[11px] text-gblue font-bold pl-1">
+                        +{dayEvents.length - 3} more
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Hover Add Button */}
+                  <button className="absolute top-2 right-2 p-1 bg-accent rounded-lg opacity-0 group-hover:opacity-100 transition-opacity border border-border">
+                    <Plus className="w-3 h-3" />
+                  </button>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </div>
 
-      <div className="flex items-center gap-5 pt-5 border-t border-border">
+      {/* Legend */}
+      <div className="flex items-center gap-6 pt-5 border-t border-border/50">
         <div className="flex items-center gap-2">
-          <div className="w-4 h-4 rounded bg-gradient-to-r from-success/20 to-secondary/20 border-l-2 border-l-success" />
-          <span className="text-xs">Scheduled Content</span>
+          <div className="w-5 h-5 rounded-lg bg-ggreen/10 border-l-[3px] border-l-ggreen" />
+          <span className="text-sm font-medium">Scheduled Content</span>
         </div>
         <div className="flex items-center gap-2">
-          <div className="w-4 h-4 rounded bg-gradient-to-r from-warning/20 to-orange-500/20 border-l-2 border-l-warning" />
-          <span className="text-xs">Campaign</span>
+          <div className="w-5 h-5 rounded-lg bg-gvio/10 border-l-[3px] border-l-gvio" />
+          <span className="text-sm font-medium">Campaign</span>
         </div>
         <div className="flex items-center gap-2">
-          <div className="w-4 h-4 rounded border-2 border-primary" />
-          <span className="text-xs">Today</span>
+          <div className="w-5 h-5 rounded-lg bg-gblue/5 ring-2 ring-inset ring-gblue/30" />
+          <span className="text-sm font-medium">Today</span>
         </div>
       </div>
     </BaseModal>

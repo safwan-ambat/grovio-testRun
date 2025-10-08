@@ -31,29 +31,35 @@ const BaseModal = ({ isOpen, onClose, title, subtitle, children, maxWidth = "120
 
   return (
     <div
-      className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+      className="fixed inset-0 bg-gblack/90 backdrop-blur-md z-50 flex items-center justify-center p-4 animate-in fade-in duration-200"
       onClick={onClose}
     >
       <div
-        className="bg-card border border-border rounded-xl w-full max-h-[80vh] overflow-hidden flex flex-col animate-scale-in"
+        className="bg-card border border-border rounded-2xl w-full max-h-[85vh] overflow-hidden flex flex-col shadow-2xl animate-in zoom-in-95 slide-in-from-bottom-4 duration-300"
         style={{ maxWidth }}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start justify-between p-5 border-b border-border">
+        {/* Header */}
+        <div className="flex items-start justify-between p-6 border-b border-border/50 bg-accent/20">
           <div>
-            <h2 className="text-lg font-semibold">{title}</h2>
-            {subtitle && <p className="text-xs text-muted-foreground mt-1">{subtitle}</p>}
+            <h2 className="text-xl font-bold tracking-tight">{title}</h2>
+            {subtitle && (
+              <p className="text-sm text-muted-foreground mt-1.5 flex items-center gap-2">
+                {subtitle}
+              </p>
+            )}
           </div>
           <button
             onClick={onClose}
-            className="p-1 hover:bg-hover-bg rounded-lg transition-colors"
+            className="group p-2 hover:bg-accent rounded-xl transition-all duration-200 border border-transparent hover:border-border"
             aria-label="Close modal"
           >
-            <X className="w-5 h-5" />
+            <X className="w-5 h-5 text-muted-foreground group-hover:text-foreground transition-colors" />
           </button>
         </div>
         
-        <div className="flex-1 overflow-y-auto p-5">
+        {/* Content */}
+        <div className="flex-1 overflow-y-auto p-6 scrollbar-thin scrollbar-thumb-border scrollbar-track-transparent">
           {children}
         </div>
       </div>

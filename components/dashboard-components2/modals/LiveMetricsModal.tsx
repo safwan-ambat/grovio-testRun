@@ -1,4 +1,5 @@
 import BaseModal from "./BaseModal";
+import { TrendingUp, Users, Activity, MessageSquare } from "lucide-react";
 
 interface LiveMetricsModalProps {
   onClose: () => void;
@@ -6,10 +7,10 @@ interface LiveMetricsModalProps {
 
 const LiveMetricsModal = ({ onClose }: LiveMetricsModalProps) => {
   const stats = [
-    { value: "+47", label: "New Members Today" },
-    { value: "1,247", label: "Total Active Members" },
-    { value: "89.2%", label: "Engagement Rate" },
-    { value: "234", label: "Messages Today" },
+    { value: "+47", label: "New Members Today", icon: <TrendingUp className="w-4 h-4" />, color: "text-ggreen" },
+    { value: "1,247", label: "Total Active Members", icon: <Users className="w-4 h-4" />, color: "text-gblue" },
+    { value: "89.2%", label: "Engagement Rate", icon: <Activity className="w-4 h-4" />, color: "text-gvio" },
+    { value: "234", label: "Messages Today", icon: <MessageSquare className="w-4 h-4" />, color: "text-foreground" },
   ];
 
   const channelEngagement = [
@@ -26,33 +27,47 @@ const LiveMetricsModal = ({ onClose }: LiveMetricsModalProps) => {
       title="Live Metrics Dashboard"
       subtitle="Today's Activity"
     >
+      {/* Stats Grid */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
         {stats.map((stat, idx) => (
-          <div key={idx} className="bg-hover-bg p-4 rounded-lg text-center">
-            <div className="text-2xl font-semibold text-success mb-1">{stat.value}</div>
-            <div className="text-xs text-muted-foreground">{stat.label}</div>
+          <div key={idx} className="bg-card border border-border p-5 rounded-xl text-center">
+            <div className="flex items-center justify-center gap-2 mb-2">
+              <div className={stat.color}>
+                {stat.icon}
+              </div>
+            </div>
+            <div className="text-2xl font-bold mb-1">{stat.value}</div>
+            <div className="text-xs text-muted-foreground font-medium">{stat.label}</div>
           </div>
         ))}
       </div>
 
-      <div className="bg-hover-bg rounded-lg p-5 mb-6">
-        <h4 className="font-semibold text-sm mb-4">Member Growth - Today (Last 24 Hours)</h4>
-        <div className="h-[200px] bg-gradient-to-br from-elevated to-muted rounded-lg flex flex-col items-center justify-center">
-          <span className="text-xs text-muted-foreground mb-2">📊 Hourly Breakdown</span>
-          <span className="text-xs text-muted-foreground">6AM: +3 | 12PM: +8 | 6PM: +15 | 12AM: +21</span>
+      {/* Growth Chart Section */}
+      <div className="bg-card border border-border rounded-xl p-6 mb-6">
+        <h4 className="font-bold text-base mb-4">Member Growth</h4>
+        <p className="text-sm text-muted-foreground mb-4">Last 24 Hours</p>
+        <div className="h-[220px] bg-accent/20 border border-border/50 rounded-xl flex flex-col items-center justify-center">
+          <span className="text-3xl mb-3">📊</span>
+          <div className="text-center space-y-2">
+            <div className="text-sm font-medium text-muted-foreground">Hourly Breakdown</div>
+            <div className="text-sm text-foreground/80">6AM: +3 | 12PM: +8 | 6PM: +15 | 12AM: +21</div>
+          </div>
         </div>
       </div>
 
-      <h4 className="font-semibold text-sm mb-4">Engagement by Channel</h4>
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        {channelEngagement.map((channel, idx) => (
-          <div key={idx} className="text-center p-4 bg-hover-bg rounded-lg">
-            <div className="text-3xl mb-2">{channel.emoji}</div>
-            <div className="font-semibold text-sm mb-1">{channel.name}</div>
-            <div className="text-xs text-muted-foreground mb-1">{channel.messages}</div>
-            <div className="text-xs text-success">{channel.engagement} engagement</div>
-          </div>
-        ))}
+      {/* Engagement by Channel */}
+      <div className="bg-card border border-border rounded-xl p-5">
+        <h4 className="font-bold text-base mb-5">Engagement by Channel</h4>
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          {channelEngagement.map((channel, idx) => (
+            <div key={idx} className="text-center p-4 bg-accent/30 rounded-xl border border-border">
+              <div className="text-3xl mb-3">{channel.emoji}</div>
+              <div className="font-bold text-sm mb-2">{channel.name}</div>
+              <div className="text-xs text-muted-foreground mb-2">{channel.messages}</div>
+              <div className="text-xs font-bold text-foreground">{channel.engagement}</div>
+            </div>
+          ))}
+        </div>
       </div>
     </BaseModal>
   );
