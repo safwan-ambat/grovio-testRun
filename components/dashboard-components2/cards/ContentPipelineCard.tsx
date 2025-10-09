@@ -72,7 +72,7 @@ const ContentPipelineCard = ({ data, onOpenModal, onOpenCalendar }: ContentPipel
           </div>
           
           <div className="h-1 bg-ggray rounded-full overflow-hidden mb-1">
-            <div className="h-full bg-gradient-to-r from-ggreen to-gblue" style={{ width: `${progressPercentage}%` }} />
+            <div className="h-full bg-gradient-to-r from-ggray via-gvio/50 to-gvio/80" style={{ width: `${progressPercentage}%` }} />
           </div>
           
           <p className="text-[11px] text-muted-foreground">{executed} executed • {remaining} remaining</p>

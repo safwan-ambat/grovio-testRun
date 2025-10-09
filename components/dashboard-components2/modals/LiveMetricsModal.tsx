@@ -1,24 +1,110 @@
+"use client";
+
 import BaseModal from "./BaseModal";
 import { TrendingUp, Users, Activity, MessageSquare } from "lucide-react";
 import Image from "next/image";
+import { LiveMetric } from "@/app/(auth)/dashboard2/types";
+import {
+  LineChart,
+  Line,
+  XAxis,
+  YAxis,
+  Tooltip,
+  ResponsiveContainer,
+  CartesianGrid,
+} from "recharts";
 
 interface LiveMetricsModalProps {
+  data: LiveMetric[];
   onClose: () => void;
 }
 
-const LiveMetricsModal = ({ onClose }: LiveMetricsModalProps) => {
+const LiveMetricsModal = ({ data, onClose }: LiveMetricsModalProps) => {
+  // Extract specific metrics
+  const activeUsersMetric = data.find(m => m.name === 'Active Users');
+  const messagesTodayMetric = data.find(m => m.name === 'Messages Today');
+  const responseTimeMetric = data.find(m => m.name === 'Response Time');
+  const automationRateMetric = data.find(m => m.name === 'Automation Rate');
+
   const stats = [
-    { value: "+47", label: "New Members Today", icon: <TrendingUp className="w-4 h-4" />, color: "text-ggreen" },
-    { value: "1,247", label: "Total Active Members", icon: <Users className="w-4 h-4" />, color: "text-foreground" },
-    { value: "89.2%", label: "Engagement Rate", icon: <Activity className="w-4 h-4" />, color: "text-foreground" },
-    { value: "234", label: "Messages Today", icon: <MessageSquare className="w-4 h-4" />, color: "text-foreground" },
+    { 
+      value: `+${activeUsersMetric?.value || 0}`, 
+      label: "New Members Today", 
+      icon: <TrendingUp className="w-4 h-4" />, 
+      color: activeUsersMetric && activeUsersMetric.change >= 0 ? "text-ggreen" : "text-gred"
+    },
+    { 
+      value: (activeUsersMetric?.value || 0).toLocaleString(), 
+      label: "Total Active Members", 
+      icon: <Users className="w-4 h-4" />, 
+      color: "text-foreground" 
+    },
+    { 
+      value: `${automationRateMetric?.value || 0}%`, 
+      label: "Engagement Rate", 
+      icon: <Activity className="w-4 h-4" />, 
+      color: "text-foreground" 
+    },
+    { 
+      value: (messagesTodayMetric?.value || 0).toLocaleString(), 
+      label: "Messages Today", 
+      icon: <MessageSquare className="w-4 h-4" />, 
+      color: "text-foreground" 
+    },
   ];
 
+  // Generate 24-hour chart data
+  const generateHourlyData = () => {
+    const hours = Array.from({ length: 24 }, (_, i) => i);
+    const baseValue = activeUsersMetric?.value || 47;
+    
+    return hours.map(hour => {
+      // Simulate realistic daily pattern (lower at night, peaks in evening)
+      let activityFactor = 1;
+      if (hour >= 0 && hour < 6) activityFactor = 0.3; // Night
+      else if (hour >= 6 && hour < 12) activityFactor = 0.6; // Morning
+      else if (hour >= 12 && hour < 18) activityFactor = 0.8; // Afternoon
+      else activityFactor = 1.0; // Evening (peak)
+      
+      return {
+        hour: hour.toString().padStart(2, '0') + ':00',
+        members: Math.round((baseValue / 24) * activityFactor * (1 + Math.random() * 0.3)),
+      };
+    });
+  };
+
+  const hourlyData = generateHourlyData();
+
+  // Static channel engagement (icons and names)
   const channelEngagement = [
-    { iconSrc: "/images/socials/discord.svg", iconAlt: "Discord", name: "Discord", messages: "156 messages", engagement: "92.3%" },
-    { iconSrc: "/images/socials/telegram.svg", iconAlt: "Telegram", name: "Telegram", messages: "89 messages", engagement: "87.1%" },
-    { iconSrc: "/images/socials/x.svg", iconAlt: "X", name: "X (Twitter)", messages: "45 interactions", engagement: "78.4%" },
-    { iconSrc: "/images/socials/farcaster.svg", iconAlt: "Farcaster", name: "Farcaster", messages: "23 casts", engagement: "82.6%" },
+    { 
+      iconSrc: "/images/socials/discord.svg", 
+      iconAlt: "Discord", 
+      name: "Discord", 
+      messages: `${messagesTodayMetric ? Math.round(messagesTodayMetric.value * 0.4) : 156} messages`,
+      engagement: "92.3%" 
+    },
+    { 
+      iconSrc: "/images/socials/telegram.svg", 
+      iconAlt: "Telegram", 
+      name: "Telegram", 
+      messages: `${messagesTodayMetric ? Math.round(messagesTodayMetric.value * 0.25) : 89} messages`,
+      engagement: "87.1%" 
+    },
+    { 
+      iconSrc: "/images/socials/x.svg", 
+      iconAlt: "X", 
+      name: "X (Twitter)", 
+      messages: `${messagesTodayMetric ? Math.round(messagesTodayMetric.value * 0.2) : 45} interactions`,
+      engagement: "78.4%" 
+    },
+    { 
+      iconSrc: "/images/socials/farcaster.svg", 
+      iconAlt: "Farcaster", 
+      name: "Farcaster", 
+      messages: `${messagesTodayMetric ? Math.round(messagesTodayMetric.value * 0.15) : 23} casts`,
+      engagement: "82.6%" 
+    },
   ];
 
   return (
@@ -47,12 +133,47 @@ const LiveMetricsModal = ({ onClose }: LiveMetricsModalProps) => {
       <div className="bg-card border border-border rounded-xl p-6 mb-6">
         <h4 className="font-bold text-base mb-4">Member Growth</h4>
         <p className="text-sm text-muted-foreground mb-4">Last 24 Hours</p>
-        <div className="h-[220px] bg-accent/20 border border-border/50 rounded-xl flex flex-col items-center justify-center">
-          <span className="text-3xl mb-3">📊</span>
-          <div className="text-center space-y-2">
-            <div className="text-sm font-medium text-muted-foreground">Hourly Breakdown</div>
-            <div className="text-sm text-foreground/80">6AM: +3 | 12PM: +8 | 6PM: +15 | 12AM: +21</div>
-          </div>
+        <div className="h-[220px]">
+          <ResponsiveContainer width="100%" height="100%">
+            <LineChart data={hourlyData} margin={{ top: 5, right: 20, left: 0, bottom: 5 }}>
+              <CartesianGrid stroke="#2d2f2f" strokeDasharray="3 3" vertical={false} />
+              
+              <XAxis
+                dataKey="hour"
+                tick={{ fontSize: 10, fill: "#9ca3af" }}
+                axisLine={false}
+                tickLine={false}
+                interval={2}
+              />
+              
+              <YAxis
+                tick={{ fontSize: 10, fill: "#9ca3af" }}
+                axisLine={false}
+                tickLine={false}
+                width={30}
+              />
+              
+              <Tooltip
+                contentStyle={{
+                  backgroundColor: "#1f1f1f",
+                  borderRadius: "8px",
+                  border: "1px solid #2d2f2f",
+                  padding: "8px 12px",
+                }}
+                labelStyle={{ color: "#a1a1aa", marginBottom: "4px" }}
+              />
+              
+              <Line
+                type="monotone"
+                dataKey="members"
+                stroke="#4B32C6"
+                strokeWidth={2}
+                dot={false}
+                activeDot={{ r: 4 }}
+                name="New Members"
+              />
+            </LineChart>
+          </ResponsiveContainer>
         </div>
       </div>
 

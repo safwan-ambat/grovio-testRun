@@ -1,5 +1,5 @@
 // data/sampleDashboardData.ts
-import type { DashboardData } from "@/app/(auth)/dashboard2/types";
+import type { DashboardData } from '@/app/(auth)/dashboard2/types';
 
 export const sampleDashboardData: DashboardData = {
   alerts: [
@@ -25,7 +25,7 @@ export const sampleDashboardData: DashboardData = {
       status: 'draft',
       title: 'Weekly Community Update',
       type: 'post',
-      channel: '#announcements',
+      channel: 'Discord',
       progress: 45,
     },
     {
@@ -34,7 +34,7 @@ export const sampleDashboardData: DashboardData = {
       title: 'New Feature Launch',
       type: 'announcement',
       scheduledFor: new Date(Date.now() + 86400000),
-      channel: '#general',
+      channel: 'Telegram',
       progress: 80,
     },
     {
@@ -43,7 +43,7 @@ export const sampleDashboardData: DashboardData = {
       title: 'Morning Announcement',
       type: 'post',
       scheduledFor: new Date(new Date().setHours(10, 0, 0, 0)), // Today at 10 AM
-      channel: '#announcements',
+      channel: 'Discord',
       progress: 100,
     },
     {
@@ -52,7 +52,7 @@ export const sampleDashboardData: DashboardData = {
       title: 'Daily Welcome Message',
       type: 'post',
       scheduledFor: new Date(new Date().setHours(8, 0, 0, 0)), // Today at 8 AM (already published)
-      channel: '#general',
+      channel: 'Discord',
       progress: 100,
     },
     {
@@ -61,7 +61,7 @@ export const sampleDashboardData: DashboardData = {
       title: 'Morning Stats Update',
       type: 'post',
       scheduledFor: new Date(new Date().setHours(9, 0, 0, 0)), // Today at 9 AM (already published)
-      channel: '#announcements',
+      channel: 'X (Twitter)',
       progress: 100,
     },
     {
@@ -70,7 +70,7 @@ export const sampleDashboardData: DashboardData = {
       title: 'Afternoon Community Check-in',
       type: 'post',
       scheduledFor: new Date(new Date().setHours(14, 0, 0, 0)), // Today at 2 PM
-      channel: '#general',
+      channel: 'Telegram',
       progress: 100,
     },
     {
@@ -79,7 +79,7 @@ export const sampleDashboardData: DashboardData = {
       title: 'Evening Digest',
       type: 'post',
       scheduledFor: new Date(new Date().setHours(18, 0, 0, 0)), // Today at 6 PM
-      channel: '#announcements',
+      channel: 'Farcaster',
       progress: 100,
     },
     {
@@ -88,7 +88,7 @@ export const sampleDashboardData: DashboardData = {
       title: 'End of Day Summary',
       type: 'post',
       scheduledFor: new Date(new Date().setHours(20, 0, 0, 0)), // Today at 8 PM
-      channel: '#general',
+      channel: 'Discord',
       progress: 100,
     },
   ],

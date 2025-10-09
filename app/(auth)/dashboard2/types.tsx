@@ -10,7 +10,7 @@ export interface Alert {
   
   export interface ContentPipeline {
     id: string;
-    status: 'draft' | 'review' | 'scheduled' | 'published';
+    status: 'draft' | 'review' | 'scheduled' | 'published'|'failed';
     title: string;
     type: 'post' | 'announcement' | 'event' | 'poll';
     scheduledFor?: Date;

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import BaseModal from "./BaseModal";
 import { Sparkles, TrendingUp, AlertTriangle, Lightbulb, ArrowRight } from "lucide-react";
-import { AIInsight } from "@/types/dashboard";
+import { AIInsight } from "@/app/(auth)/dashboard2/types";
 
 interface AIInsightsModalProps {
   data: AIInsight[];
