@@ -1,11 +1,41 @@
 import { Calendar, Clock, ArrowRight } from "lucide-react";
+import { ContentPipeline } from "@/app/(auth)/dashboard2/types";
 
 interface ContentPipelineCardProps {
+  data: ContentPipeline[];
   onOpenModal: () => void;
   onOpenCalendar: () => void;
 }
 
-const ContentPipelineCard = ({ onOpenModal, onOpenCalendar }: ContentPipelineCardProps) => {
+const ContentPipelineCard = ({ data, onOpenModal, onOpenCalendar }: ContentPipelineCardProps) => {
+  // Get today's date range
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const tomorrow = new Date(today);
+  tomorrow.setDate(tomorrow.getDate() + 1);
+
+  // Calculate scheduled today (scheduled or published status with today's date)
+  const scheduledToday = data.filter(item => {
+    if (item.scheduledFor) {
+      const scheduledDate = new Date(item.scheduledFor);
+      scheduledDate.setHours(0, 0, 0, 0);
+      return scheduledDate.getTime() === today.getTime();
+    }
+    return false;
+  }).length;
+
+  // Calculate executed (published status)
+  const executed = data.filter(item => item.status === 'published').length;
+
+  // Calculate remaining (scheduled for today but not yet published)
+  const remaining = scheduledToday - executed;
+
+  // Calculate pending approval (review status)
+  const pendingApproval = data.filter(item => item.status === 'review').length;
+
+  // Calculate progress percentage
+  const progressPercentage = scheduledToday > 0 ? (executed / scheduledToday) * 100 : 0;
+
   return (
     <div className="bg-card border border-border rounded-xl p-5 col-span-1  hover:border-accent transition-colors">
       <div className="flex items-start justify-between mb-4">
@@ -36,16 +66,16 @@ const ContentPipelineCard = ({ onOpenModal, onOpenCalendar }: ContentPipelineCar
               <Calendar className="w-4 h-4" />
             </div>
             <div>
-              <div className="text-xl font-semibold">12</div>
+              <div className="text-xl font-semibold">{scheduledToday}</div>
               <div className="text-xs text-muted-foreground">Scheduled Today</div>
             </div>
           </div>
           
           <div className="h-1 bg-ggray rounded-full overflow-hidden mb-1">
-            <div className="h-full bg-gradient-to-r from-ggreen to-gblue" style={{ width: "65%" }} />
+            <div className="h-full bg-gradient-to-r from-ggreen to-gblue" style={{ width: `${progressPercentage}%` }} />
           </div>
           
-          <p className="text-[11px] text-muted-foreground">8 executed • 4 remaining</p>
+          <p className="text-[11px] text-muted-foreground">{executed} executed • {remaining} remaining</p>
         </div>
 
         <div className="p-4 bg-accent rounded-lg">
@@ -54,7 +84,7 @@ const ContentPipelineCard = ({ onOpenModal, onOpenCalendar }: ContentPipelineCar
               <Clock className="w-4 h-4 " />
             </div>
             <div>
-              <div className="text-xl font-semibold">3</div>
+              <div className="text-xl font-semibold">{pendingApproval}</div>
               <div className="text-xs text-muted-foreground">Pending Approval</div>
             </div>
           </div>

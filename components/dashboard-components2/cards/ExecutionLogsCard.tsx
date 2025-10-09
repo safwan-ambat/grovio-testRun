@@ -1,56 +1,64 @@
-import { ArrowRight, Activity, CheckCircle2, Shield, MessageSquare, Terminal } from "lucide-react";
+import { ArrowRight, Activity, CheckCircle2, Shield, MessageSquare, Terminal, XCircle, AlertTriangle } from "lucide-react";
+import { ExecutionLog } from "@/app/(auth)/dashboard2/types";
 
 interface ExecutionLogsCardProps {
+  data: ExecutionLog[];
   onOpenModal: () => void;
 }
 
-const ExecutionLogsCard = ({ onOpenModal }: ExecutionLogsCardProps) => {
-  const logs = [
-    { 
-      time: "18:25", 
-      action: 'Published: "Weekly Community Update"', 
-      channel: "Discord",
-      type: "publish",
-      status: "success"
-    },
-    { 
-      time: "18:23", 
-      action: "Auto-moderated spam message", 
-      channel: "Discord",
-      type: "moderation",
-      status: "success"
-    },
-    { 
-      time: "18:20", 
-      action: "Welcome message: @newuser123", 
-      channel: "Telegram",
-      type: "message",
-      status: "success"
-    },
-  ];
+const ExecutionLogsCard = ({ data, onOpenModal }: ExecutionLogsCardProps) => {
+  // Show only first 3 logs for the card preview
+  const displayLogs = data.slice(0, 3);
 
-  const getLogIcon = (type: string) => {
-    switch (type) {
-      case "publish":
-        return <MessageSquare className="w-4 h-4" />;
-      case "moderation":
-        return <Shield className="w-4 h-4" />;
-      case "message":
-        return <MessageSquare className="w-4 h-4" />;
+  // Calculate stats
+  const successfulCount = data.filter(log => log.status === 'success').length;
+  const failedCount = data.filter(log => log.status === 'error').length;
+
+  const getLogIcon = (action: string) => {
+    const lowerAction = action.toLowerCase();
+    if (lowerAction.includes('publish') || lowerAction.includes('post')) {
+      return <MessageSquare className="w-4 h-4" />;
+    }
+    if (lowerAction.includes('moderation') || lowerAction.includes('filter')) {
+      return <Shield className="w-4 h-4" />;
+    }
+    if (lowerAction.includes('message') || lowerAction.includes('welcome')) {
+      return <MessageSquare className="w-4 h-4" />;
+    }
+    return <Terminal className="w-4 h-4" />;
+  };
+
+  const getStatusIcon = (status: ExecutionLog['status']) => {
+    switch (status) {
+      case "success":
+        return <CheckCircle2 className="w-4 h-4 text-ggreen" />;
+      case "error":
+        return <XCircle className="w-4 h-4 text-destructive" />;
+      case "warning":
+        return <AlertTriangle className="w-4 h-4 text-[#F59E0B]" />;
       default:
-        return <Terminal className="w-4 h-4" />;
+        return <CheckCircle2 className="w-4 h-4 text-muted-foreground" />;
     }
   };
 
-  const getStatusColor = (status: string) => {
-    switch (status) {
-      case "success":
-        return "text-ggreen";
-      case "failed":
-        return "text-destructive";
-      default:
-        return "text-muted-foreground";
-    }
+  const getChannelFromDetails = (details?: string, action?: string) => {
+    if (!details && !action) return 'Discord';
+    
+    const text = `${action} ${details}`.toLowerCase();
+    
+    if (text.includes('twitter') || text.includes('tweet')) return 'Twitter';
+    if (text.includes('telegram')) return 'Telegram';
+    if (text.includes('farcaster')) return 'Farcaster';
+    
+    return 'Discord'; // Default to Discord
+  };
+
+  const formatTime = (date: Date) => {
+    return date.toLocaleTimeString('en-US', { 
+      hour: '2-digit', 
+      minute: '2-digit',
+      hour12: false 
+    });
   };
 
   return (
@@ -76,31 +84,33 @@ const ExecutionLogsCard = ({ onOpenModal }: ExecutionLogsCardProps) => {
 
       {/* Logs */}
       <div className="space-y-3 max-h-[300px] overflow-y-auto">
-        {logs.map((log, idx) => (
+        {displayLogs.map((log) => (
           <div 
-            key={idx} 
+            key={log.id} 
             className="group relative flex items-start gap-4 p-4 bg-accent rounded-xl hover:bg-accent/70 transition-all duration-200 border border-transparent hover:border-border cursor-pointer"
           >
             {/* Icon */}
             <div className="flex-shrink-0 p-2 rounded-lg bg-ggray border border-border text-muted-foreground group-hover:scale-110 transition-transform">
-              {getLogIcon(log.type)}
+              {getLogIcon(log.action)}
             </div>
             
             {/* Content */}
             <div className="flex-1 min-w-0">
               <p className="text-sm text-foreground leading-tight mb-2">{log.action}</p>
               <div className="flex items-center gap-2 text-[11px] text-muted-foreground flex-wrap">
-                <span>{log.time}</span>
+                <span>{formatTime(log.timestamp)}</span>
                 <span>•</span>
-                <span className="px-2 py-0.5 border border-border rounded">{log.channel}</span>
+                <span className="px-2 py-0.5 border border-border rounded">
+                  {getChannelFromDetails(log.details)}
+                </span>
                 <span>•</span>
                 <span>Automated</span>
               </div>
             </div>
 
             {/* Status */}
-            <div className={`flex-shrink-0 ${getStatusColor(log.status)}`}>
-              <CheckCircle2 className="w-4 h-4" />
+            <div className="flex-shrink-0">
+              {getStatusIcon(log.status)}
             </div>
           </div>
         ))}
@@ -111,11 +121,11 @@ const ExecutionLogsCard = ({ onOpenModal }: ExecutionLogsCardProps) => {
         <div className="flex items-center gap-4">
           <div className="flex items-center gap-1.5">
             <div className="w-2 h-2 rounded-full bg-primary" />
-            <span className="text-muted-foreground">147 successful</span>
+            <span className="text-muted-foreground">{successfulCount} successful</span>
           </div>
           <div className="flex items-center gap-1.5">
             <div className="w-2 h-2 rounded-full bg-muted-foreground opacity-50" />
-            <span className="text-muted-foreground">0 failed</span>
+            <span className="text-muted-foreground">{failedCount} failed</span>
           </div>
         </div>
         <button className="text-primary hover:underline">Export Logs</button>

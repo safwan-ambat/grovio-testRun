@@ -9,18 +9,21 @@ import {
   ResponsiveContainer,
   Area,
   AreaChart,
-  CartesianGrid, // ✅ Add this
+  CartesianGrid,
 } from "recharts";
 
 import { Users, ArrowRight, TrendingUp } from "lucide-react";
+import { LiveMetric } from "@/app/(auth)/dashboard2/types";
 
 interface LiveMetricsCardProps {
+  data: LiveMetric[];
   onOpenModal: () => void;
 }
 
-const LiveMetricsCard = ({ onOpenModal }: LiveMetricsCardProps) => {
-  const data = [
-    { day: "Mon", members: 32 },
+const LiveMetricsCard = ({ data, onOpenModal }: LiveMetricsCardProps) => {
+  // Generate 7-day chart data (mock data for visualization)
+  const chartData = [
+    { day: "Mon", members: 0 },
     { day: "Tue", members: 38 },
     { day: "Wed", members: 35 },
     { day: "Thu", members: 42 },
@@ -28,6 +31,16 @@ const LiveMetricsCard = ({ onOpenModal }: LiveMetricsCardProps) => {
     { day: "Sat", members: 45 },
     { day: "Sun", members: 47 },
   ];
+
+  // Get active users metric
+  const activeUsersMetric = data.find(m => m.name === 'Active Users');
+  const newMembers = activeUsersMetric?.value || 0;
+  const memberGrowth = activeUsersMetric?.change || 0;
+
+  // Calculate daily average from chart data
+  const dailyAverage = Math.round(
+    chartData.reduce((sum, day) => sum + day.members, 0) / chartData.length
+  );
 
   return (
     <div className="col-span-8 bg-card border border-border rounded-2xl p-5 shadow-sm hover:shadow-lg hover:scale-[1.01] transition-all duration-300">
@@ -60,60 +73,57 @@ const LiveMetricsCard = ({ onOpenModal }: LiveMetricsCardProps) => {
           </div>
 
           <div className="h-80 rounded-xl transition-colors flex items-end">
-  <ResponsiveContainer width="100%" height="100%">
-    <AreaChart
-      data={data}
-      margin={{ top: 0, right: 0, left: 0, bottom: 0 }}
-    >
-      <defs>
-        <linearGradient id="colorMembers" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#4B32C6" stopOpacity={0.3} />
-          <stop offset="100%" stopColor="#4B32C6" stopOpacity={0} />
-        </linearGradient>
-      </defs>
+            <ResponsiveContainer width="100%" height="100%">
+              <AreaChart
+                data={chartData}
+                margin={{ top: 0, right: 0, left: 0, bottom: 0 }}
+              >
+                <defs>
+                  <linearGradient id="colorMembers" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="#4B32C6" stopOpacity={0.3} />
+                    <stop offset="100%" stopColor="#4B32C6" stopOpacity={0} />
+                  </linearGradient>
+                </defs>
 
-      {/* ✅ Add subtle grid */}
-      <CartesianGrid stroke="#2d2f2f" strokeDasharray="3 3" vertical={false} />
+                <CartesianGrid stroke="#2d2f2f" strokeDasharray="3 3" vertical={false} />
 
-      <YAxis
-        axisLine={false}
-        tickLine={false}
-        tick={{ fontSize: 10, fill: "#9ca3af" }}
-        width={30}
-        domain={[0, 'dataMax + 10']}
-      />
+                <YAxis
+                  axisLine={false}
+                  tickLine={false}
+                  tick={{ fontSize: 10, fill: "#9ca3af" }}
+                  width={30}
+                  domain={[0, 'dataMax + 10']}
+                />
 
-      <XAxis
-        dataKey="day"
-        tick={{ fontSize: 10, fill: "#9ca3af" }}
-        axisLine={false}
-        tickLine={false}
-      />
+                <XAxis
+                  dataKey="day"
+                  tick={{ fontSize: 10, fill: "#9ca3af" }}
+                  axisLine={false}
+                  tickLine={false}
+                />
 
-      <Tooltip
-        contentStyle={{
-          backgroundColor: "#1f1f1f",
-          borderRadius: "8px",
-          border: "1px solid #2d2f2f",
-          padding: "6px 8px",
-        }}
-        labelStyle={{ color: "#a1a1aa" }}
-        cursor={{ stroke: "#4B32C6", strokeDasharray: 3 }}
-      />
+                <Tooltip
+                  contentStyle={{
+                    backgroundColor: "#1f1f1f",
+                    borderRadius: "8px",
+                    border: "1px solid #2d2f2f",
+                    padding: "6px 8px",
+                  }}
+                  labelStyle={{ color: "#a1a1aa" }}
+                  cursor={{ stroke: "#4B32C6", strokeDasharray: 3 }}
+                />
 
-      <Area
-        type="monotone"
-        dataKey="members"
-        stroke="#4B32C6"
-        strokeWidth={2}
-        fillOpacity={1}
-        fill="url(#colorMembers)"
-      />
-    </AreaChart>
-  </ResponsiveContainer>
-</div>
-
-
+                <Area
+                  type="monotone"
+                  dataKey="members"
+                  stroke="#4B32C6"
+                  strokeWidth={2}
+                  fillOpacity={1}
+                  fill="url(#colorMembers)"
+                />
+              </AreaChart>
+            </ResponsiveContainer>
+          </div>
         </div>
 
         {/* Stats Panel */}
@@ -123,13 +133,13 @@ const LiveMetricsCard = ({ onOpenModal }: LiveMetricsCardProps) => {
             <div className="mb-3">
               <Users className="w-4 h-4 text-muted-foreground" />
             </div>
-            <div className="text-3xl font-bold text-foreground mb-1">+47</div>
+            <div className="text-3xl font-bold text-foreground mb-1">+{newMembers}</div>
             <div className="text-xs text-muted-foreground mb-2">
               New Members
             </div>
-            <div className="flex items-center gap-1 text-xs text-ggreen font-medium">
-              <TrendingUp className="w-3 h-3" />
-              <span>+12%</span>
+            <div className={`flex items-center gap-1 text-xs font-medium ${memberGrowth >= 0 ? 'text-ggreen' : 'text-gred'}`}>
+              <TrendingUp className={`w-3 h-3 ${memberGrowth < 0 ? 'rotate-180' : ''}`} />
+              <span>{memberGrowth >= 0 ? '+' : ''}{memberGrowth.toFixed(1)}%</span>
             </div>
           </div>
 
@@ -138,7 +148,7 @@ const LiveMetricsCard = ({ onOpenModal }: LiveMetricsCardProps) => {
             <div className="mb-3">
               <TrendingUp className="w-4 h-4 text-muted-foreground" />
             </div>
-            <div className="text-3xl font-bold text-foreground mb-1">39</div>
+            <div className="text-3xl font-bold text-foreground mb-1">{dailyAverage}</div>
             <div className="text-xs text-muted-foreground mb-2">
               Avg per Day
             </div>

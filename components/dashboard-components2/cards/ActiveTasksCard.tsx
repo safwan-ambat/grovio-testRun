@@ -1,47 +1,84 @@
 import { ArrowRight, CheckCircle2, Clock, XCircle } from "lucide-react";
+import { Task } from "@/app/(auth)/dashboard2/types";
 
 interface ActiveTasksCardProps {
+  data: Task[];
   onOpenModal: () => void;
 }
 
-const ActiveTasksCard = ({ onOpenModal }: ActiveTasksCardProps) => {
-  const tasks = [
-    { id: 1, name: "Daily community digest", status: "success", channel: "Discord", meta: "Completed 2m ago" },
-    { id: 2, name: "Welcome message automation", status: "pending", channel: "Telegram", meta: "Processing..." },
-    { id: 3, name: "Cross-post to Twitter", status: "error", channel: "X (Twitter)", meta: "Failed - API Error" },
-  ];
+const ActiveTasksCard = ({ data, onOpenModal }: ActiveTasksCardProps) => {
+  // Show only first 3 tasks for the card preview
+  const displayTasks = data.slice(0, 3);
 
-  const getStatusConfig = (status: string) => {
+  // Calculate stats from all tasks
+  const completedCount = data.filter(t => t.status === 'completed').length;
+  const runningCount = data.filter(t => t.status === 'in-progress').length;
+  const failedCount = data.filter(t => t.status === 'failed').length;
+
+  const getStatusConfig = (status: Task['status']) => {
     switch (status) {
-      case "success":
+      case "completed":
         return {
           color: "",
           bg: "bg-ggray",
           icon: <CheckCircle2 className="w-4 h-4" />,
-          dot: "bg-ggreen"
+          dot: "bg-ggreen",
+          displayStatus: "success"
+        };
+      case "in-progress":
+        return {
+          color: "",
+          bg: "bg-ggray",
+          icon: <Clock className="w-4 h-4" />,
+          dot: "bg-[#F59E0B]",
+          displayStatus: "pending"
+        };
+      case "failed":
+        return {
+          color: "",
+          bg: "bg-ggray",
+          icon: <XCircle className="w-4 h-4" />,
+          dot: "bg-gred",
+          displayStatus: "error"
         };
       case "pending":
         return {
           color: "",
           bg: "bg-ggray",
           icon: <Clock className="w-4 h-4" />,
-          dot: "bg-[#F59E0B]"
-        };
-      case "error":
-        return {
-          color: "",
-          bg: "bg-ggray",
-          icon: <XCircle className="w-4 h-4" />,
-          dot: "bg-gred"
+          dot: "bg-gmid",
+          displayStatus: "pending"
         };
       default:
         return {
           color: "",
           bg: "bg-ggray",
           icon: <Clock className="w-4 h-4" />,
-          dot: "bg-gmid"
+          dot: "bg-gmid",
+          displayStatus: "pending"
         };
     }
+  };
+
+  const getTaskMeta = (task: Task) => {
+    if (task.status === 'completed') {
+      return 'Completed';
+    }
+    if (task.status === 'in-progress') {
+      return 'Processing...';
+    }
+    if (task.status === 'pending') {
+      return 'Processing...';
+    }
+    if (task.status === 'failed') {
+      return 'Failed - API Error';
+    }
+    return 'Processing...';
+  };
+
+  const getTaskChannel = (task: Task) => {
+    // Use assignee as channel for display
+    return task.assignee || 'System';
   };
 
   return (
@@ -49,7 +86,7 @@ const ActiveTasksCard = ({ onOpenModal }: ActiveTasksCardProps) => {
       <div className="flex items-start justify-between mb-5">
         <div>
           <h3 className="text-lg font-semibold mb-1">Active Tasks</h3>
-          <p className="text-xs text-muted-foreground">Currently Running · {tasks.length} tasks</p>
+          <p className="text-xs text-muted-foreground">Currently Running · {displayTasks.length} tasks</p>
         </div>
         <button
           onClick={onOpenModal}
@@ -60,7 +97,7 @@ const ActiveTasksCard = ({ onOpenModal }: ActiveTasksCardProps) => {
       </div>
 
       <div className="space-y-3">
-        {tasks.map((task) => {
+        {displayTasks.map((task) => {
           const config = getStatusConfig(task.status);
           return (
             <div 
@@ -75,13 +112,13 @@ const ActiveTasksCard = ({ onOpenModal }: ActiveTasksCardProps) => {
               {/* Content */}
               <div className="flex-1 min-w-0">
                 <div className="flex items-start justify-between gap-2 mb-1">
-                  <h4 className="text-sm font-medium leading-tight">{task.name}</h4>
+                  <h4 className="text-sm font-medium leading-tight">{task.title}</h4>
                   <div className={`w-2 h-2 rounded-full ${config.dot} flex-shrink-0 mt-1.5 animate-pulse`} />
                 </div>
                 <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                  <span className="font-medium">{task.channel}</span>
+                  <span className="font-medium">{getTaskChannel(task)}</span>
                   <span className="text-border">•</span>
-                  <span>{task.meta}</span>
+                  <span>{getTaskMeta(task)}</span>
                 </div>
               </div>
             </div>
@@ -93,15 +130,15 @@ const ActiveTasksCard = ({ onOpenModal }: ActiveTasksCardProps) => {
       <div className="mt-4 pt-4 border-t border-border flex items-center  gap-6 text-xs">
         <div className="flex items-center gap-1">
           <div className="w-2 h-2 rounded-full bg-ggreen" />
-          <span className="text-muted-foreground">1 completed</span>
+          <span className="text-muted-foreground">{completedCount} completed</span>
         </div>
         <div className="flex items-center gap-1">
           <div className="w-2 h-2 rounded-full bg-[#F59E0B]" />
-          <span className="text-muted-foreground">1 running</span>
+          <span className="text-muted-foreground">{runningCount} running</span>
         </div>
         <div className="flex items-center gap-1">
           <div className="w-2 h-2 rounded-full bg-gred" />
-          <span className="text-muted-foreground">1 failed</span>
+          <span className="text-muted-foreground">{failedCount} failed</span>
         </div>
       </div>
     </div>
